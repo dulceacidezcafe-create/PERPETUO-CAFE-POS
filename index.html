@@ -159,6 +159,29 @@ button{background:var(--azul)}
 .btnRojo{background:#b03a2e}
 .btnMas{background:#fff;color:var(--tinta)}
 .vidrio{background:rgba(251,248,242,.72)}
+ /* ===== ACABADO PREMIUM ===== */
+.card .precio,.total,.sidebar .logo h1{
+ background:linear-gradient(120deg,#6E4423,#B07D4F 45%,#8A5A33 70%,#C49A6C);
+ -webkit-background-clip:text;background-clip:text;
+ -webkit-text-fill-color:transparent;color:transparent}
+.card .precio small,.total small{-webkit-text-fill-color:#8A5A33}
+.topbar h1,aside h2{text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.categorias button.activo,.tamanos button.activo,.toggle button.activo{
+ background:linear-gradient(135deg,#1B4A7A,#0E2C4E);
+ box-shadow:0 6px 16px rgba(18,54,94,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+#cobrar{background:linear-gradient(135deg,#2B211A,#120D0A);
+ box-shadow:0 10px 24px rgba(26,21,18,.35),inset 0 1px 0 rgba(255,255,255,.18)}
+.nav button.activo{background:linear-gradient(135deg,#2B211A,#120D0A);
+ box-shadow:0 8px 20px rgba(26,21,18,.3)}
+button{transition:transform .15s,box-shadow .15s}
+.card{transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-4px);
+ box-shadow:0 16px 36px rgba(30,27,22,.18)}
+.card .foto{position:relative}
+.card .foto::after{content:"";position:absolute;inset:0;
+ background:linear-gradient(180deg,transparent 55%,rgba(26,21,18,.28))}
+.btnMas{z-index:2;box-shadow:0 6px 16px rgba(26,21,18,.3)}
+.vidrio{box-shadow:0 10px 36px rgba(30,27,22,.13),inset 0 1px 0 rgba(255,255,255,.8)}
 </style></head><body>
 
 <div class="pantalla" id="pLogin"><div class="centro vidrio" style="padding:26px;margin-top:8vh;max-width:520px">
