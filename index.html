@@ -131,7 +131,14 @@ label.opcion .extra{margin-left:auto;font-weight:800}
 @media(max-width:1100px){.shell{grid-template-columns:1fr}.sidebar{flex-direction:row;flex-wrap:wrap;align-items:center}
  .nav{flex-direction:row;flex-wrap:wrap;margin-top:0}.perfil{margin:0 0 0 auto;border:0;padding:0}}
 #areaImpresion{display:none}
-@media print{body>*{display:none!important}#areaImpresion{display:block!important;width:72mm;margin:0 auto;font-family:Georgia,serif;color:#000}}
+@media print{
+ body{background:#fff!important}
+ body::before,body::after{display:none!important}
+ body>*{display:none!important}
+ #areaImpresion{display:block!important;width:72mm;margin:0 auto;
+  font-family:Georgia,serif;color:#000}
+ @page{margin:8mm}
+}
 /* ===== FUENTE Y COLORES DEL MOCKUP ===== */
 :root{--crema:#F3EDE3;--tinta:#1A1512;--azul:#12365E;--bronce:#8A5A33}
 body{font-family:Inter,-apple-system,sans-serif}
@@ -661,7 +668,10 @@ function textoTicket(v){
 function imprimirTicket(){
  let v=ultimaVenta;
  if(!v)return mostrarToast("Todavía no hay ticket que imprimir");
- areaImpresion.innerHTML=`<div style="text-align:center"><h2>Perpetuo Café</h2>
+ let logo=localStorage.getItem("perp_logo");
+areaImpresion.innerHTML=`<div style="text-align:center">
+${logo?`<img src="${logo}" style="width:90px;height:90px;object-fit:contain">`:""}
+<h2>Perpetuo Café</h2>
   <small>${new Date(v.fecha).toLocaleString()}<br>${esc(v.cliente)} · Cajero: ${esc(v.cajero)}</small></div>
   <hr style="border:0;border-top:2px dashed #999;margin:14px 0">
   ${v.items.map(x=>`<div style="display:flex;justify-content:space-between;margin:8px 0">
