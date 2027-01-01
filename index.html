@@ -299,7 +299,7 @@ const productosDefault=[
 {id:"matcha",nombre:"Matcha Latte",desc:"Matcha ceremonial con leche cremosa.",precio:82,tipo:"ninguno",categoria:"Sin café",activo:true,tamanos:TAM},
 {id:"chocolate",nombre:"Chocolate",desc:"Cacao mexicano con leche vaporizada.",precio:72,tipo:"ninguno",categoria:"Sin café",activo:true,tamanos:TAM},
 {id:"pan",nombre:"Pan del día",desc:"Recién horneado en casa.",precio:42,tipo:"ninguno",categoria:"Panadería",activo:true}];
-let productos=JSON.parse(localStorage.getItem("perp_productos")||"null")||JSON.parse(JSON.stringify(productosDefault));
+let productos=JSON.parse(localStorage.getItem("perp_productos2")||"null")||JSON.parse(JSON.stringify(productosDefault));
 let cajerosDemo=JSON.parse(localStorage.getItem("perp_cajeros")||"null")||[
  {id:"demo-admin",nombre:"Admin",pin:"1234",rol:"admin",color:"#24425C",activo:true},
  {id:"demo-cajero",nombre:"Cajero",pin:"1111",rol:"cajero",color:"#A9714B",activo:true}];
@@ -354,7 +354,7 @@ async function cargarMenuReal(){
  if(data&&data.productos&&data.productos.length)productos=data.productos;
 }
 async function guardarMenu(){
- localStorage.setItem("perp_productos",JSON.stringify(productos));
+ localStorage.setItem("perp_productos2",JSON.stringify(productos));
  if(!DEMO)await sb.from("menu").update({productos,actualizado:new Date().toISOString()}).eq("id",1);
 }
 
