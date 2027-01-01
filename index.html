@@ -593,8 +593,14 @@ function confirmarAgregar(){
  if(f&&f.checked)opciones.push({nombre:"Flash Brew",precio:10});
  if(e&&e.checked)opciones.push({nombre:"Grano exótico",precio:20});
  if(s&&s.checked)opciones.push({nombre:"Sin azúcar",precio:0});
- let t=p.tamanos&&p.tamanos[tamanoSel[seleccionado]||0];
- orden.push({nombre:p.nombre+(t?" "+t.ml+" ml":""),base:precioConTamano(p,seleccionado),
+  let t=p.tamanos&&p.tamanos[tamanoSel[seleccionado]||0];
+ let nombreItem=p.nombre+(t?" "+t.ml+" ml":"");
+ let claveOp=opciones.map(o=>o.nombre).sort().join("|");
+ let existente=orden.find(x=>x.nombre==nombreItem&&
+  x.base==precioConTamano(p,seleccionado)&&
+  x.opciones.map(o=>o.nombre).sort().join("|")==claveOp);
+ if(existente)existente.cantidad++;
+ else orden.push({nombre:nombreItem,base:precioConTamano(p,seleccionado),
   opciones,cantidad:1,tipo:p.tipo,icono:iconoProducto(p)});
  modalOpciones.style.display="none";pintarTicket();
  mostrarToast("✓ "+p.nombre+" · Total $"+totalFinal());
