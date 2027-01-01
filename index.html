@@ -40,7 +40,6 @@ small{color:#6d675c}
 .pinPuntos{font-size:34px;letter-spacing:12px;text-align:center;min-height:44px}
 .teclado{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:320px;margin:14px auto}
 .teclado button{padding:18px;font-size:24px;background:rgba(255,255,255,.65);color:var(--tinta)}
-/* ===== LAYOUT MOCKUP ===== */
 .shell{display:grid;grid-template-columns:215px 1fr 385px;gap:16px;padding:16px;min-height:100vh;position:relative;z-index:1}
 .sidebar{padding:20px 14px;display:flex;flex-direction:column}
 .sidebar .logo{text-align:center;margin-bottom:8px}
@@ -69,6 +68,10 @@ small{color:#6d675c}
 .card{overflow:hidden;cursor:pointer;position:relative;padding:0}
 .card .foto{height:132px;display:flex;align-items:center;justify-content:center;font-size:64px;
  background:linear-gradient(135deg,rgba(169,113,75,.4),rgba(36,66,92,.28))}
+.card .foto img{width:100%;height:100%;object-fit:cover}
+.planta img{width:74px;height:74px;object-fit:contain}
+.sidebar .logo .planta img{width:64px;height:64px}
+.fotoPreview{width:100%;height:150px;object-fit:cover;border-radius:14px;margin:8px 0}
 .card .info{padding:12px 14px 16px}
 .card b{font-family:Georgia,serif;font-size:17px;letter-spacing:1px;text-transform:uppercase}
 .card .desc{color:#6d675c;font-size:13px;min-height:32px}
@@ -115,6 +118,7 @@ header h1{margin:0;font-size:24px}
 label.opcion{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.55);
  border-radius:14px;padding:15px;margin:10px 0;font-size:17px}
 label.opcion input{width:24px;height:24px;accent-color:var(--azul)}
+label.opcion input[type=file]{width:auto;height:auto}
 label.opcion .extra{margin-left:auto;font-weight:800}
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160px);opacity:0;
  background:var(--tinta);color:var(--crema);padding:14px 22px;border-radius:30px;font-weight:700;
@@ -164,7 +168,6 @@ label.opcion .extra{margin-left:auto;font-weight:800}
 </div></div>
 
 <div id="pPos" style="display:none"><div class="shell">
-<!-- BARRA LATERAL -->
 <nav class="sidebar vidrio">
 <div class="logo"><div class="planta">🌿</div><h1>Perpetuo</h1><small>Café</small></div>
 <div class="nav">
@@ -184,7 +187,6 @@ label.opcion .extra{margin-left:auto;font-weight:800}
 </div>
 </nav>
 
-<!-- CENTRO -->
 <main>
 <div class="topbar vidrio">
 <div><h1>Punto de venta</h1><small id="fechaHora"></small></div>
@@ -198,7 +200,6 @@ label.opcion .extra{margin-left:auto;font-weight:800}
 <div class="grid" id="menu"></div>
 </main>
 
-<!-- ORDEN -->
 <aside class="vidrio">
 <div class="row"><h2 style="margin:0">Tu orden</h2><small id="ordenMeta"></small></div>
 <div class="toggle">
@@ -267,6 +268,8 @@ label.opcion .extra{margin-left:auto;font-weight:800}
 
 <div class="modal" id="modalProductos"><div class="hoja" style="max-width:720px">
 <div class="row"><h3>✏️ Productos</h3><button class="btnSuave" onclick="modalProductos.style.display='none'">Cerrar</button></div>
+<label class="opcion"><span><b>🌿 Logo de Perpetuo</b><br><small>Toca pa' subirlo</small></span>
+<input type="file" accept="image/*" onchange="subirLogo(this)"></label>
 <button style="width:100%;margin-bottom:10px" onclick="nuevoProducto()">+ Nuevo producto</button>
 <div id="listaProductos"></div><hr style="border:0;border-top:1px solid rgba(0,0,0,.15);margin:16px 0">
 <div id="formProducto"></div></div></div>
@@ -339,7 +342,7 @@ function pintarReloj(){
 setInterval(pintarReloj,10000);
 
 async function arrancar(){
- pintarReloj();
+ pintarReloj();pintarLogo();
  if(DEMO){notaDemo.textContent="Modo demo: Admin PIN 1234 · Cajero PIN 1111";cargarCajeros();return}
  const {data}=await sb.auth.getSession();
  if(!data.session){mostrar("pLogin");return}
@@ -354,7 +357,8 @@ async function cargarMenuReal(){
  if(data&&data.productos&&data.productos.length)productos=data.productos;
 }
 async function guardarMenu(){
- localStorage.setItem("perp_productos2",JSON.stringify(productos));
+ try{localStorage.setItem("perp_productos2",JSON.stringify(productos))}
+ catch(e){mostrarToast("⚠️ Fotos muy pesadas pa' guardar local")}
  if(!DEMO)await sb.from("menu").update({productos,actualizado:new Date().toISOString()}).eq("id",1);
 }
 
@@ -504,7 +508,7 @@ function pintarMenu(){
   if(categoria!="Todo"&&p.categoria!=categoria)return "";
   if(q&&!p.nombre.toLowerCase().includes(q))return "";
   return `<div class="card vidrio" onclick="elegir(${i})">
-   <div class="foto">${iconoProducto(p)}</div>
+   <div class="foto">${p.foto?`<img src="${esc(p.foto)}">`:iconoProducto(p)}</div>
    <button class="btnMas" onclick="event.stopPropagation();elegir(${i})">+</button>
    <div class="info"><b>${esc(p.nombre)}</b>
    <div class="desc">${esc(p.desc||"")}</div>
@@ -687,12 +691,18 @@ function pintarEditorProductos(){
  listaProductos.innerHTML=productos.map((p,i)=>`
   <div class="listaItem ${i==editandoProd?"sel":""} ${p.activo===false?"oculto":""}"
    onclick="editandoProd=${i};pintarEditorProductos()">
-   <span>${iconoProducto(p)} <b>${esc(p.nombre)}</b><br><small>${esc(p.categoria)} · $${p.precio}</small></span>
+   <span>${iconoProducto(p)} <b>${esc(p.nombre)}</b><br><small>${esc(p.categoria)} · $${p.precio}${p.foto?" · 📸":""}</small></span>
    <span>${p.activo===false?"oculto":""}</span></div>`).join("");
  let p=productos[editandoProd];if(!p){formProducto.innerHTML="";return}
  formProducto.innerHTML=`
   <label>Nombre</label><input value="${esc(p.nombre)}" oninput="campoProd('nombre',this.value)">
   <label>Descripción</label><input value="${esc(p.desc||"")}" oninput="campoProd('desc',this.value)">
+  <label>Foto</label>
+  ${p.foto?`<img class="fotoPreview" src="${esc(p.foto)}">`:""}
+  <input placeholder="Pega una URL de foto, o sube abajo" value="${p.foto&&p.foto.startsWith("http")?esc(p.foto):""}"
+   oninput="campoProd('foto',this.value)">
+  <input type="file" accept="image/*" onchange="subirFoto(this)">
+  ${p.foto?`<button class="btnSuave" onclick="campoProd('foto','');pintarEditorProductos()">Quitar foto</button>`:""}
   <label>Precio $</label><input type="number" value="${p.precio}" oninput="campoProd('precio',Number(this.value)||0)">
   <label>Categoría</label><input value="${esc(p.categoria)}" oninput="campoProd('categoria',this.value)">
   <label>Opciones</label><select onchange="campoProd('tipo',this.value)">
@@ -719,6 +729,37 @@ function eliminarProducto(){if(!confirm("¿Eliminar "+productos[editandoProd].no
 function moverProducto(d){let j=editandoProd+d;if(j<0||j>=productos.length)return;
  [productos[editandoProd],productos[j]]=[productos[j],productos[editandoProd]];
  editandoProd=j;pintarEditorProductos()}
+
+function comprimirFoto(file,cb){
+ let img=new Image();
+ img.onload=()=>{
+  let escala=Math.min(1,600/img.width);
+  let c=document.createElement("canvas");
+  c.width=img.width*escala;c.height=img.height*escala;
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+  cb(c.toDataURL("image/jpeg",.75));
+ };
+ img.src=URL.createObjectURL(file);
+}
+function subirFoto(input){
+ if(!input.files[0])return;
+ comprimirFoto(input.files[0],foto=>{
+  productos[editandoProd].foto=foto;
+  pintarEditorProductos();mostrarToast("📸 Foto lista, dale Guardar");
+ });
+}
+function subirLogo(input){
+ if(!input.files[0])return;
+ comprimirFoto(input.files[0],foto=>{
+  try{localStorage.setItem("perp_logo",foto)}catch(e){}
+  pintarLogo();mostrarToast("🌿 Logo actualizado");
+ });
+}
+function pintarLogo(){
+ let logo=localStorage.getItem("perp_logo");
+ if(!logo)return;
+ document.querySelectorAll(".planta").forEach(d=>d.innerHTML=`<img src="${logo}">`);
+}
 
 async function abrirEditorCajeros(){
  if(cajeroActual.rol!="admin")return mostrarToast("🔒 Solo el admin");
