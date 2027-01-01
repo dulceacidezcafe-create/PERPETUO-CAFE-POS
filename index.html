@@ -2,6 +2,7 @@
 <html lang="es"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Perpetuo Café POS</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 :root{--crema:#F4EFE6;--tinta:#1E1B16;--azul:#24425C;--madera:#A9714B;--hoja:#6B7A5E}
@@ -131,6 +132,33 @@ label.opcion .extra{margin-left:auto;font-weight:800}
  .nav{flex-direction:row;flex-wrap:wrap;margin-top:0}.perfil{margin:0 0 0 auto;border:0;padding:0}}
 #areaImpresion{display:none}
 @media print{body>*{display:none!important}#areaImpresion{display:block!important;width:72mm;margin:0 auto;font-family:Georgia,serif;color:#000}}
+/* ===== FUENTE Y COLORES DEL MOCKUP ===== */
+:root{--crema:#F3EDE3;--tinta:#1A1512;--azul:#12365E;--bronce:#8A5A33}
+body{font-family:Inter,-apple-system,sans-serif}
+h1,h2,h3,.card b,.mesaCard .nombre,.avatar{
+ font-family:"Cormorant Garamond",Georgia,serif;font-weight:600}
+h1,h2,h3{letter-spacing:3px}
+.topbar h1{font-size:32px}
+.sidebar .logo h1{font-size:28px;letter-spacing:4px}
+.card b{font-size:22px;letter-spacing:1.5px}
+.card .precio{font-family:"Cormorant Garamond",Georgia,serif;
+ font-size:30px;font-weight:700;color:var(--bronce)}
+.card .precio small{font-family:Inter,sans-serif;font-size:13px;color:var(--bronce)}
+.total{font-family:"Cormorant Garamond",Georgia,serif;
+ font-size:36px;font-weight:700;color:var(--bronce)}
+.total small{font-family:Inter,sans-serif;font-size:14px;color:var(--tinta)}
+.categorias button.activo{background:var(--azul);color:#fff}
+.tamanos button.activo{background:var(--azul);color:#fff}
+.toggle button.activo{background:var(--azul);color:#fff}
+.nav button.activo{background:var(--tinta);color:#fff;outline:none}
+#cobrar{background:var(--tinta);letter-spacing:2px;text-transform:uppercase}
+.pagos button.activo{background:rgba(18,54,94,.1);color:var(--azul);
+ outline:2px solid var(--azul)}
+button{background:var(--azul)}
+.btnSuave{background:rgba(255,255,255,.6);color:var(--tinta)}
+.btnRojo{background:#b03a2e}
+.btnMas{background:#fff;color:var(--tinta)}
+.vidrio{background:rgba(251,248,242,.72)}
 </style></head><body>
 
 <div class="pantalla" id="pLogin"><div class="centro vidrio" style="padding:26px;margin-top:8vh;max-width:520px">
