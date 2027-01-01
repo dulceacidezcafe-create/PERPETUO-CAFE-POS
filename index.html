@@ -653,5 +653,31 @@ async function guardarCajero(){
  if(error)mostrarToast("⚠️ "+error.message);else mostrarToast("✅ Cajero guardado");
  abrirMesas();abrirEditorCajeros();
 }
+ /* ===== VENTA RÁPIDA COMO PÁGINA PRINCIPAL ===== */
+const validarPinOriginal=validarPin;
+validarPin=async function(){
+ await validarPinOriginal();
+ if(cajeroActual&&pMesas.classList.contains("activa"))
+  seleccionarMesa("Para llevar");
+};
+const volverMesasOriginal=volverMesas;
+volverMesas=async function(){
+ if(mesaActiva&&mesaActiva.nombre=="Para llevar"&&!orden.length){
+  seleccionarMesa("Para llevar");return;
+ }
+ await volverMesasOriginal();
+};
+/* Pestañas arriba del POS */
+let pestanas=document.createElement("span");
+pestanas.style.cssText="display:flex;gap:8px;margin-left:auto";
+pestanas.innerHTML=`
+ <button onclick="seleccionarMesa('Para llevar')">⚡ Venta rápida</button>
+ <button class="btnSuave" onclick="volverMesas()">🪑 Mesas</button>`;
+document.querySelector("#pPos header").appendChild(pestanas);
+/* Botón de venta rápida también en la pantalla de mesas */
+let btnRapida=document.createElement("button");
+btnRapida.textContent="⚡ Venta rápida";
+btnRapida.onclick=()=>seleccionarMesa("Para llevar");
+document.querySelector("#pMesas header span").prepend(btnRapida);
 arrancar();
 </script></body></html>
