@@ -11,8 +11,10 @@ body{font-family:-apple-system,sans-serif;color:var(--tinta);margin:0;min-height
  radial-gradient(750px 520px at 102% 15%,rgba(36,66,92,.25),transparent 60%),
  radial-gradient(560px 560px at 45% 112%,rgba(107,122,94,.28),transparent 60%),
  var(--crema)}
-body::before{content:"🌿";position:fixed;right:-40px;bottom:-60px;font-size:340px;
- opacity:.07;pointer-events:none;transform:rotate(-18deg)}
+body::before{content:"🌿";position:fixed;right:-30px;bottom:-70px;font-size:380px;
+ opacity:.08;pointer-events:none;transform:rotate(-18deg)}
+body::after{content:"🌿";position:fixed;left:180px;top:-90px;font-size:260px;
+ opacity:.05;pointer-events:none;transform:rotate(24deg)}
 .vidrio{background:rgba(255,255,255,.55);backdrop-filter:blur(14px) saturate(1.4);
  -webkit-backdrop-filter:blur(14px) saturate(1.4);
  border:1px solid rgba(255,255,255,.65);border-radius:22px;
@@ -38,45 +40,72 @@ small{color:#6d675c}
 .pinPuntos{font-size:34px;letter-spacing:12px;text-align:center;min-height:44px}
 .teclado{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:320px;margin:14px auto}
 .teclado button{padding:18px;font-size:24px;background:rgba(255,255,255,.65);color:var(--tinta)}
-header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px}
-header h1{margin:0;font-size:24px}
-.logoCirculo{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.7);
- display:flex;align-items:center;justify-content:center;font-size:28px;
- border:1px solid rgba(255,255,255,.8)}
-.layout{display:grid;grid-template-columns:1fr 380px;gap:16px;padding:16px;min-height:100vh}
-.buscador{display:flex;align-items:center;gap:8px;padding:4px 16px;border-radius:18px;margin:14px 0 4px}
+/* ===== LAYOUT MOCKUP ===== */
+.shell{display:grid;grid-template-columns:215px 1fr 385px;gap:16px;padding:16px;min-height:100vh;position:relative;z-index:1}
+.sidebar{padding:20px 14px;display:flex;flex-direction:column}
+.sidebar .logo{text-align:center;margin-bottom:8px}
+.sidebar .logo .planta{font-size:46px}
+.sidebar .logo h1{font-size:21px;margin:2px 0}
+.sidebar .logo small{letter-spacing:3px;text-transform:uppercase}
+.nav{margin-top:18px;display:flex;flex-direction:column;gap:6px}
+.nav button{background:none;color:var(--tinta);text-align:left;padding:13px 14px;border-radius:14px;font-size:16px}
+.nav button.activo{background:rgba(36,66,92,.16);outline:1px solid rgba(36,66,92,.35)}
+.perfil{margin-top:auto;padding-top:16px;border-top:1px solid rgba(30,27,22,.12);
+ display:flex;gap:10px;align-items:center}
+.perfil .avatar{width:46px;height:46px;font-size:20px;margin:0}
+.puntoVerde{width:10px;height:10px;border-radius:50%;background:#3d9970;display:inline-block}
+.topbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 18px}
+.topbar h1{margin:0;font-size:23px}
+.buscador{display:flex;align-items:center;gap:8px;padding:4px 16px;border-radius:18px;flex:1;min-width:200px}
 .buscador input{border:0;background:none;margin:0;padding:12px 0}
 .buscador input:focus{outline:none}
-.categorias{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
+.iconoBtn{width:46px;height:46px;border-radius:50%;padding:0;font-size:20px;background:rgba(255,255,255,.6);color:var(--tinta)}
+#selectorMesa{width:auto;margin:0;padding:12px 14px;font-weight:700}
+.categorias{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
 .categorias button{background:rgba(255,255,255,.55);color:var(--tinta);border-radius:20px;
  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .categorias button.activo{background:var(--tinta);color:var(--crema)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:14px}
 .card{overflow:hidden;cursor:pointer;position:relative;padding:0}
-.card .foto{height:118px;display:flex;align-items:center;justify-content:center;font-size:58px;
- background:linear-gradient(135deg,rgba(169,113,75,.35),rgba(36,66,92,.25))}
+.card .foto{height:132px;display:flex;align-items:center;justify-content:center;font-size:64px;
+ background:linear-gradient(135deg,rgba(169,113,75,.4),rgba(36,66,92,.28))}
 .card .info{padding:12px 14px 16px}
-.card b{font-family:Georgia,serif;font-size:18px}
-.card .desc{color:#6d675c;font-size:13px;min-height:17px}
-.card .precio{color:var(--madera);font-weight:800;font-size:19px}
-.btnMas{position:absolute;right:12px;bottom:12px;width:40px;height:40px;border-radius:50%;
- padding:0;font-size:24px;background:var(--tinta);box-shadow:0 4px 14px rgba(30,27,22,.3)}
+.card b{font-family:Georgia,serif;font-size:17px;letter-spacing:1px;text-transform:uppercase}
+.card .desc{color:#6d675c;font-size:13px;min-height:32px}
+.card .precio{color:var(--tinta);font-weight:800;font-size:19px}
+.card .precio small{font-weight:600}
+.btnMas{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;
+ padding:0;font-size:24px;background:rgba(255,255,255,.85);color:var(--tinta);
+ box-shadow:0 4px 14px rgba(30,27,22,.25)}
+.tamanos{display:flex;gap:6px;margin:8px 0}
+.tamanos button{background:rgba(255,255,255,.6);color:var(--tinta);padding:6px 12px;
+ border-radius:20px;font-size:13px}
+.tamanos button.activo{background:var(--azul);color:#fff}
 aside{padding:18px;display:flex;flex-direction:column}
+.toggle{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(255,255,255,.5);
+ border-radius:16px;padding:5px;margin:10px 0}
+.toggle button{background:none;color:var(--tinta);border-radius:12px}
+.toggle button.activo{background:var(--tinta);color:var(--crema)}
 .item{border-bottom:1px solid rgba(30,27,22,.12);padding:10px 0}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .chip{display:inline-block;background:rgba(107,122,94,.2);border-radius:20px;padding:4px 9px;margin:4px 4px 0 0;font-size:13px}
 .chip button{background:none;color:#c0392b;padding:0 0 0 5px}
 .cantidad button{padding:5px 11px}
 .quitar{background:#c0392b;padding:5px 8px}
-.pagos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0}
-.pagos button{background:rgba(255,255,255,.6);color:var(--tinta);padding:14px 6px}
+.pagos{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin:12px 0}
+.pagos button{background:rgba(255,255,255,.6);color:var(--tinta);padding:12px 4px;font-size:14px}
 .pagos button.activo{background:var(--azul);color:#fff}
-#cobrar{width:100%;padding:19px;font-size:20px;border-radius:18px;margin-top:auto;background:var(--tinta)}
+#cobrar{flex:1;padding:18px;font-size:19px;border-radius:18px;background:var(--tinta)}
+#guardar{padding:18px;font-size:17px;border-radius:18px;background:rgba(255,255,255,.65);color:var(--tinta)}
 .total{font-size:27px;font-weight:800}
 .gridMesas{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:14px}
 .mesaCard{padding:28px 12px;text-align:center;cursor:pointer;border:2px solid transparent}
 .mesaCard.ocupada{border-color:var(--madera);background:rgba(169,113,75,.22)}
 .mesaCard .nombre{font-family:Georgia,serif;font-size:21px;font-weight:700;letter-spacing:1px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px}
+header h1{margin:0;font-size:24px}
+.logoCirculo{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.7);
+ display:flex;align-items:center;justify-content:center;font-size:28px;border:1px solid rgba(255,255,255,.8)}
 .modal{display:none;position:fixed;inset:0;background:rgba(30,27,22,.45);z-index:50;
  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .hoja{position:absolute;left:0;right:0;bottom:0;border-radius:22px 22px 0 0;padding:20px;
@@ -94,7 +123,8 @@ label.opcion .extra{margin-left:auto;font-weight:800}
 .listaItem{display:flex;justify-content:space-between;align-items:center;padding:11px;border-radius:14px;cursor:pointer}
 .listaItem.sel{background:rgba(36,66,92,.15);outline:2px solid var(--azul)}
 .listaItem.oculto{opacity:.45}
-@media(max-width:850px){.layout{grid-template-columns:1fr}}
+@media(max-width:1100px){.shell{grid-template-columns:1fr}.sidebar{flex-direction:row;flex-wrap:wrap;align-items:center}
+ .nav{flex-direction:row;flex-wrap:wrap;margin-top:0}.perfil{margin:0 0 0 auto;border:0;padding:0}}
 #areaImpresion{display:none}
 @media print{body>*{display:none!important}#areaImpresion{display:block!important;width:72mm;margin:0 auto;font-family:Georgia,serif;color:#000}}
 </style></head><body>
@@ -133,28 +163,64 @@ label.opcion .extra{margin-left:auto;font-weight:800}
 <button class="btnSuave" style="margin-top:16px" onclick="editarNombresMesas()">✏️ Editar mesas</button>
 </div></div>
 
-<div id="pPos" style="display:none"><div class="layout">
+<div id="pPos" style="display:none"><div class="shell">
+<!-- BARRA LATERAL -->
+<nav class="sidebar vidrio">
+<div class="logo"><div class="planta">🌿</div><h1>Perpetuo</h1><small>Café</small></div>
+<div class="nav">
+<button class="activo" onclick="seleccionarMesa('Para llevar')">🧾 POS</button>
+<button onclick="volverMesas()">🪑 Mesas</button>
+<button onclick="abrirEditorProductos()">☕ Menú</button>
+<button onclick="mostrarToast('📦 Pedidos: próximamente')">📦 Pedidos</button>
+<button onclick="mostrarToast('🗄️ Inventario: próximamente')">🗄️ Inventario</button>
+<button onclick="abrirEditorCajeros()">👥 Cajeros</button>
+<button onclick="abrirCorte()">📊 Reportes</button>
+<button onclick="salirCajero()">⚙️ Cambiar cajero</button>
+</div>
+<div class="perfil">
+<div class="avatar" id="perfilAvatar">?</div>
+<div><b id="perfilNombre">Cajero</b><br>
+<small><span class="puntoVerde"></span> En línea · Sucursal Centro</small></div>
+</div>
+</nav>
+
+<!-- CENTRO -->
 <main>
-<header class="vidrio"><div class="logoCirculo">🌿</div>
-<div><h1 id="tituloMesa">Perpetuo Café</h1><small id="quienPos"></small></div>
-<button class="btnSuave" style="margin-left:auto" onclick="volverMesas()">🪑 Mesas</button></header>
+<div class="topbar vidrio">
+<div><h1>Punto de venta</h1><small id="fechaHora"></small></div>
 <div class="buscador vidrio"><span>🔍</span>
 <input id="buscador" placeholder="Buscar producto..." oninput="pintarMenu()"></div>
+<button class="iconoBtn" onclick="mostrarToast('🔔 Sin notificaciones')">🔔</button>
+<button class="iconoBtn" onclick="pintarMenu();mostrarToast('↻ Menú actualizado')">▦</button>
+<select id="selectorMesa" onchange="seleccionarMesa(this.value)"></select>
+</div>
 <div class="categorias" id="categorias"></div>
 <div class="grid" id="menu"></div>
 </main>
+
+<!-- ORDEN -->
 <aside class="vidrio">
-<h2 style="margin-top:0">Orden actual</h2>
-<input id="cliente" placeholder="Nombre del cliente (opcional)">
+<div class="row"><h2 style="margin:0">Tu orden</h2><small id="ordenMeta"></small></div>
+<div class="toggle">
+<button id="tgLlevar" class="activo" onclick="setTipoOrden('llevar')">Para llevar</button>
+<button id="tgMesa" onclick="setTipoOrden('mesa')">En mesa</button>
+</div>
+<input id="cliente" placeholder="Cliente invitado">
 <input id="telefono" type="tel" inputmode="tel" placeholder="WhatsApp (opcional)">
 <div id="ticket"></div>
-<div class="row" style="margin-top:14px"><span>Subtotal</span><span id="subtotalTxt">$0</span></div>
+<input id="nota" placeholder="✏️ Agregar nota...">
+<div class="row" style="margin-top:10px"><span>Subtotal</span><span id="subtotalTxt">$0</span></div>
 <div class="row"><span>IVA incluido</span><span id="ivaTxt">$0</span></div>
-<div class="row" style="margin-top:6px"><span><b>Total</b></span><span class="total" id="totalTxt">$0</span></div>
+<div class="row"><span>Descuento %</span>
+<input id="descuento" type="number" inputmode="decimal" value="0" min="0" max="100"
+ style="width:90px;margin:0;padding:8px" oninput="pintarTicket()"></div>
+<div class="row" style="margin-top:6px"><span><b>Total</b></span>
+<span class="total" id="totalTxt">$0 <small>MXN</small></span></div>
 <div class="pagos">
 <button data-pago="Efectivo" class="activo" onclick="elegirPago(this)">💵<br>Efectivo</button>
 <button data-pago="Tarjeta" onclick="elegirPago(this)">💳<br>Tarjeta</button>
-<button data-pago="Transferencia" onclick="elegirPago(this)">📲<br>Transfer.</button></div>
+<button data-pago="Transferencia" onclick="elegirPago(this)">📲<br>Transfer.</button>
+<button data-pago="QR" onclick="elegirPago(this)">▦<br>QR / App</button></div>
 <div id="zonaEfectivo">
 <input id="recibido" type="number" inputmode="decimal" placeholder="¿Con cuánto paga?" oninput="pintarCambio()">
 <div class="row"><span>Cambio</span><b id="cambioTxt">$0</b></div></div>
@@ -162,8 +228,14 @@ label.opcion .extra{margin-left:auto;font-weight:800}
 <button class="btnSuave" id="btnDejar" style="flex:1" onclick="volverMesas()">💾 Dejar abierta</button>
 <button class="btnSuave" style="flex:1" onclick="abrirDividir()">✂️ Dividir</button>
 <button class="btnRojo" onclick="cancelarMesa()">🗑️</button></div>
-<button id="cobrar" onclick="cobrar()">Cobrar $0</button>
-</aside></div></div>
+<div style="display:flex;gap:8px;margin-top:auto">
+<button id="guardar" onclick="guardarOrden()">Guardar</button>
+<button id="cobrar" onclick="cobrar()">Cobrar $0</button></div>
+<div class="row" style="margin-top:12px">
+<button class="btnSuave" style="flex:1" onclick="imprimirTicket()">🖨️ Imprimir ticket</button>
+<button class="btnSuave" style="flex:1" onclick="seleccionarMesa(mesaActiva?mesaActiva.nombre:'Para llevar')">＋ Nueva orden</button></div>
+</aside>
+</div></div>
 
 <div class="modal" id="modalOpciones" onclick="if(event.target==this)this.style.display='none'"><div class="hoja">
 <div class="row"><h3 id="tituloOpciones"></h3><button class="btnSuave" onclick="modalOpciones.style.display='none'">Cerrar</button></div>
@@ -174,7 +246,7 @@ label.opcion .extra{margin-left:auto;font-weight:800}
 <h3>✂️ Dividir cuenta</h3><p><small>Marca lo que paga esta persona</small></p>
 <div id="listaDividir"></div>
 <div class="row" style="font-size:20px;margin:12px 0"><span>A cobrar</span><b id="totalDividir">$0</b></div>
-<div class="pagos" id="pagosDividir">
+<div class="pagos" id="pagosDividir" style="grid-template-columns:1fr 1fr 1fr">
 <button data-metodo="Efectivo" class="activo" onclick="elegirMetodoDividir(this)">💵 Efectivo</button>
 <button data-metodo="Tarjeta" onclick="elegirMetodoDividir(this)">💳 Tarjeta</button>
 <button data-metodo="Transferencia" onclick="elegirMetodoDividir(this)">📲 Transfer.</button></div>
@@ -214,16 +286,19 @@ const SUPABASE_KEY="PEGA_AQUI_LA_ANON_KEY";
 const DEMO=SUPABASE_URL.startsWith("PEGA");
 const sb=DEMO?null:window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
+const TAM=[{ml:355,extra:0},{ml:473,extra:15}];
 const productosDefault=[
-{id:"espresso",nombre:"Espresso",desc:"Doble, intenso",precio:45,tipo:"ninguno",categoria:"Café",activo:true},
-{id:"americano",nombre:"Americano",desc:"Clásico de la casa",precio:55,tipo:"ninguno",categoria:"Café",activo:true},
-{id:"latte",nombre:"Latte",desc:"Leche vaporizada",precio:65,tipo:"latte",categoria:"Café",activo:true},
-{id:"capuchino",nombre:"Capuchino",desc:"Espuma cremosa",precio:65,tipo:"latte",categoria:"Café",activo:true},
-{id:"v60",nombre:"V60",desc:"Filtrado en cono",precio:80,tipo:"metodo",categoria:"Métodos",activo:true},
-{id:"chemex",nombre:"Chemex",desc:"Taza limpia y dulce",precio:90,tipo:"metodo",categoria:"Métodos",activo:true},
-{id:"iced",nombre:"Iced Latte",desc:"Sobre hielo",precio:75,tipo:"ninguno",categoria:"Fríos",activo:true},
-{id:"coldbrew",nombre:"Cold Brew",desc:"Infusión en frío",precio:80,tipo:"ninguno",categoria:"Fríos",activo:true},
-{id:"pan",nombre:"Pan del día",desc:"Recién horneado",precio:40,tipo:"ninguno",categoria:"Panadería",activo:true}];
+{id:"latte",nombre:"Latte",desc:"Espresso, leche vaporizada y espuma suave.",precio:68,tipo:"latte",categoria:"Café",activo:true,tamanos:TAM},
+{id:"capuchino",nombre:"Capuchino",desc:"Espresso, leche y espuma cremosa.",precio:68,tipo:"latte",categoria:"Café",activo:true,tamanos:TAM},
+{id:"americano",nombre:"Americano",desc:"Espresso con agua caliente, limpio y balanceado.",precio:58,tipo:"ninguno",categoria:"Café",activo:true,tamanos:TAM},
+{id:"espresso",nombre:"Espresso",desc:"Doble, intenso y con crema dorada.",precio:45,tipo:"ninguno",categoria:"Café",activo:true},
+{id:"v60",nombre:"V60",desc:"Filtrado en cono, notas claras y dulces.",precio:85,tipo:"metodo",categoria:"Métodos",activo:true},
+{id:"chemex",nombre:"Chemex",desc:"Taza limpia, suave y muy aromática.",precio:95,tipo:"metodo",categoria:"Métodos",activo:true},
+{id:"iced",nombre:"Iced Latte",desc:"Espresso sobre leche fría y hielo.",precio:78,tipo:"ninguno",categoria:"Fríos",activo:true,tamanos:TAM},
+{id:"coldbrew",nombre:"Cold Brew",desc:"Infusión en frío, dulce y sin amargor.",precio:85,tipo:"ninguno",categoria:"Fríos",activo:true,tamanos:TAM},
+{id:"matcha",nombre:"Matcha Latte",desc:"Matcha ceremonial con leche cremosa.",precio:82,tipo:"ninguno",categoria:"Sin café",activo:true,tamanos:TAM},
+{id:"chocolate",nombre:"Chocolate",desc:"Cacao mexicano con leche vaporizada.",precio:72,tipo:"ninguno",categoria:"Sin café",activo:true,tamanos:TAM},
+{id:"pan",nombre:"Pan del día",desc:"Recién horneado en casa.",precio:42,tipo:"ninguno",categoria:"Panadería",activo:true}];
 let productos=JSON.parse(localStorage.getItem("perp_productos")||"null")||JSON.parse(JSON.stringify(productosDefault));
 let cajerosDemo=JSON.parse(localStorage.getItem("perp_cajeros")||"null")||[
  {id:"demo-admin",nombre:"Admin",pin:"1234",rol:"admin",color:"#24425C",activo:true},
@@ -234,6 +309,7 @@ let mesasDemo=JSON.parse(localStorage.getItem("perp_abiertas")||"{}");
 let cajeroActual=null,cajeroElegido=null,pinActual="",pinCallback=null;
 let mesasAbiertas=[],mesaActiva=null,orden=[],categoria="Todo",seleccionado=null,pago="Efectivo";
 let ultimaVenta=null,editandoProd=0,editandoCajero=null,listaCajerosCache=[];
+let tamanoSel={},tipoOrden="llevar";
 
 function esc(s){return String(s??"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
 let toastTimer;
@@ -244,7 +320,7 @@ function mostrar(id){document.querySelectorAll(".pantalla").forEach(p=>p.classLi
 function iconoProducto(p){
  let n=p.nombre.toLowerCase();
  if(n.includes("pan")||n.includes("croissant"))return "🥐";
- if(n.includes("cold")||n.includes("iced")||n.includes("frío"))return "🧊";
+ if(n.includes("cold")||n.includes("iced"))return "🧊";
  if(n.includes("matcha"))return "🍵";
  if(n.includes("chocolate"))return "🍫";
  if(p.categoria=="Métodos")return "🫖";
@@ -253,10 +329,17 @@ function iconoProducto(p){
  return "☕";
 }
 function iconoCategoria(c){
- return {"Todo":"🌿","Café":"☕","Métodos":"🫖","Fríos":"🧊","Panadería":"🥐"}[c]||"•";
+ return {"Todo":"🌿","Café":"☕","Métodos":"🫖","Fríos":"🧊","Sin café":"🍵","Panadería":"🥐"}[c]||"•";
 }
+function pintarReloj(){
+ let d=new Date();
+ fechaHora.textContent=d.toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long"})+
+  " · "+d.toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"});
+}
+setInterval(pintarReloj,10000);
 
 async function arrancar(){
+ pintarReloj();
  if(DEMO){notaDemo.textContent="Modo demo: Admin PIN 1234 · Cajero PIN 1111";cargarCajeros();return}
  const {data}=await sb.auth.getSession();
  if(!data.session){mostrar("pLogin");return}
@@ -307,7 +390,10 @@ async function validarPin(){
  else{let {data}=await sb.rpc("verificar_cajero",{cajero_id:cajeroElegido.id,pin:pinActual});
   ok=data&&data[0]?data[0]:null}
  if(!ok){mostrarToast("❌ PIN incorrecto");pinActual="";pintarPin();return}
- cajeroActual=ok;mostrarToast("👋 Hola, "+ok.nombre);abrirMesas().then(()=>seleccionarMesa("Para llevar"));
+ cajeroActual=ok;mostrarToast("👋 Hola, "+ok.nombre);
+ perfilNombre.textContent=ok.nombre;
+ perfilAvatar.textContent=ok.nombre[0];perfilAvatar.style.background=ok.color;
+ abrirMesas().then(()=>seleccionarMesa("Para llevar"));
 }
 function pedirPinAdmin(){
  return new Promise(res=>{
@@ -343,14 +429,27 @@ function editarNombresMesas(){
  nombresMesas=txt.split(",").map(s=>s.trim()).filter(Boolean);
  localStorage.setItem("perp_mesas",JSON.stringify(nombresMesas));pintarMesas();
 }
+function setTipoOrden(t){
+ tipoOrden=t;
+ tgLlevar.classList.toggle("activo",t=="llevar");
+ tgMesa.classList.toggle("activo",t=="mesa");
+ if(t=="mesa"&&mesaActiva&&mesaActiva.nombre=="Para llevar")
+  mostrarToast("🪑 Elige la mesa arriba a la derecha");
+}
 function seleccionarMesa(nombre){
  let o=nombre=="Para llevar"?null:mesasAbiertas.find(x=>x.cliente==nombre);
  mesaActiva={nombre,id:o?o.id:null,created_at:o?o.created_at:new Date().toISOString()};
  orden=o?JSON.parse(JSON.stringify(o.items)):[];
  cliente.value="";telefono.value="";recibido.value="";buscador.value="";
- tituloMesa.textContent=nombre=="Para llevar"?"Perpetuo Café":nombre;
+ nota.value="";descuento.value=0;
+ selectorMesa.innerHTML=`<option value="Para llevar">🪑 Para llevar</option>`+
+  nombresMesas.map(n=>`<option value="${esc(n)}">🪑 ${esc(n)}</option>`).join("");
+ selectorMesa.value=nombre;
+ ordenMeta.textContent=(nombre=="Para llevar"?"Para llevar":nombre)+" · "+
+  new Date().toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"});
  btnDejar.style.display=nombre=="Para llevar"?"none":"";
- quienPos.textContent="Cajero: "+cajeroActual.nombre;
+ setTipoOrden(nombre=="Para llevar"?"llevar":"mesa");
+ pintarReloj();
  mostrar(null);pPos.style.display="block";
  pintarCategorias();pintarMenu();pintarTicket();
 }
@@ -358,20 +457,27 @@ async function guardarMesa(){
  if(!mesaActiva||mesaActiva.nombre=="Para llevar")return;
  if(DEMO){
   if(orden.length)mesasDemo[mesaActiva.nombre]={id:mesaActiva.nombre,cliente:mesaActiva.nombre,
-   items:orden,total:total(),cajero:cajeroActual.nombre,created_at:mesaActiva.created_at};
+   items:orden,total:totalFinal(),cajero:cajeroActual.nombre,created_at:mesaActiva.created_at};
   else delete mesasDemo[mesaActiva.nombre];
   localStorage.setItem("perp_abiertas",JSON.stringify(mesasDemo));return;
  }
  if(!orden.length){
   if(mesaActiva.id){await sb.from("ordenes").delete().eq("id",mesaActiva.id);mesaActiva.id=null}
  }else if(mesaActiva.id){
-  await sb.from("ordenes").update({items:orden,total:total()}).eq("id",mesaActiva.id);
+  await sb.from("ordenes").update({items:orden,total:totalFinal()}).eq("id",mesaActiva.id);
  }else{
   let {data,error}=await sb.from("ordenes").insert({cliente:mesaActiva.nombre,items:orden,
-   total:total(),pago:"Efectivo",origen:"mesa",estado:"mesa",pagada:false,
+   total:totalFinal(),pago:"Efectivo",origen:"mesa",estado:"mesa",pagada:false,
    cajero:cajeroActual.nombre,cajero_id:cajeroActual.id}).select().single();
   if(!error&&data)mesaActiva.id=data.id;
  }
+}
+async function guardarOrden(){
+ if(!orden.length)return mostrarToast("La orden está vacía");
+ if(mesaActiva.nombre=="Para llevar"){
+  mostrarToast("💾 Guardada. Elige una mesa arriba pa' dejarla abierta");return;
+ }
+ await guardarMesa();mostrarToast("💾 Orden guardada en "+mesaActiva.nombre);
 }
 async function volverMesas(){await guardarMesa();mesaActiva=null;orden=[];abrirMesas()}
 async function cancelarMesa(){
@@ -387,6 +493,10 @@ function pintarCategorias(){
  categorias.innerHTML=cats.map(c=>
   `<button class="${c==categoria?"activo":""}" onclick="categoria='${esc(c)}';pintarCategorias();pintarMenu()">${iconoCategoria(c)} ${esc(c)}</button>`).join("");
 }
+function precioConTamano(p,i){
+ let t=p.tamanos&&p.tamanos[tamanoSel[i]||0];
+ return p.precio+(t?t.extra:0);
+}
 function pintarMenu(){
  let q=(buscador.value||"").toLowerCase();
  menu.innerHTML=productos.map((p,i)=>{
@@ -395,10 +505,13 @@ function pintarMenu(){
   if(q&&!p.nombre.toLowerCase().includes(q))return "";
   return `<div class="card vidrio" onclick="elegir(${i})">
    <div class="foto">${iconoProducto(p)}</div>
+   <button class="btnMas" onclick="event.stopPropagation();elegir(${i})">+</button>
    <div class="info"><b>${esc(p.nombre)}</b>
    <div class="desc">${esc(p.desc||"")}</div>
-   <span class="precio">$${p.precio}</span></div>
-   <button class="btnMas" onclick="event.stopPropagation();elegir(${i})">+</button></div>`;
+   ${p.tamanos?`<div class="tamanos">${p.tamanos.map((t,j)=>
+     `<button class="${(tamanoSel[i]||0)==j?"activo":""}"
+       onclick="event.stopPropagation();tamanoSel[${i}]=${j};pintarMenu()">${t.ml} ml</button>`).join("")}</div>`:""}
+   <span class="precio">$${precioConTamano(p,i)} <small>MXN</small></span></div></div>`;
  }).join("")||"<p><small>Sin productos con ese nombre</small></p>";
 }
 function elegir(i){
@@ -407,35 +520,44 @@ function elegir(i){
  tituloOpciones.textContent="Opciones para tu "+p.nombre;
  listaOpciones.innerHTML=
   (p.tipo=="metodo"?`<label class="opcion"><input type="checkbox" id="opFlash"><span><b>Flash Brew</b></span><span class="extra">+$10</span></label>`:"")+
-  `<label class="opcion"><input type="checkbox" id="opExotico"><span><b>Grano exótico</b></span><span class="extra">+$20</span></label>`;
+  `<label class="opcion"><input type="checkbox" id="opExotico"><span><b>Grano exótico</b></span><span class="extra">+$20</span></label>`+
+  `<label class="opcion"><input type="checkbox" id="opSinAzucar"><span><b>Sin azúcar</b></span><span class="extra">$0</span></label>`;
  modalOpciones.style.display="block";
 }
 function confirmarAgregar(){
  let p=productos[seleccionado],opciones=[];
- let f=document.getElementById("opFlash"),e=document.getElementById("opExotico");
+ let f=document.getElementById("opFlash"),e=document.getElementById("opExotico"),
+     s=document.getElementById("opSinAzucar");
  if(f&&f.checked)opciones.push({nombre:"Flash Brew",precio:10});
  if(e&&e.checked)opciones.push({nombre:"Grano exótico",precio:20});
- orden.push({nombre:p.nombre+(p.desc?" "+p.desc:""),base:p.precio,opciones,cantidad:1,tipo:p.tipo});
+ if(s&&s.checked)opciones.push({nombre:"Sin azúcar",precio:0});
+ let t=p.tamanos&&p.tamanos[tamanoSel[seleccionado]||0];
+ orden.push({nombre:p.nombre+(t?" "+t.ml+" ml":""),base:precioConTamano(p,seleccionado),
+  opciones,cantidad:1,tipo:p.tipo,icono:iconoProducto(p)});
  modalOpciones.style.display="none";pintarTicket();
- mostrarToast("✓ "+p.nombre+" · Total $"+total());
+ mostrarToast("✓ "+p.nombre+" · Total $"+totalFinal());
 }
 function precioUnitario(x){return x.base+x.opciones.reduce((s,o)=>s+o.precio,0)}
 function total(){return orden.reduce((s,x)=>s+precioUnitario(x)*x.cantidad,0)}
+function totalFinal(){
+ let d=Math.min(100,Math.max(0,Number(descuento.value||0)));
+ return Math.round(total()*(1-d/100));
+}
 function pintarTicket(){
  ticket.innerHTML=!orden.length?"<p><small>Toca un producto pa' empezar</small></p>":
  orden.map((x,i)=>`<div class="item">
-  <div class="row"><b>${esc(x.nombre)}</b>
+  <div class="row"><span>${x.icono||"☕"} <b>${esc(x.nombre)}</b></span>
   <span><b>$${precioUnitario(x)*x.cantidad}</b>
   <button class="quitar" onclick="quitar(${i})">×</button></span></div>
-  <div>${x.opciones.map((o,j)=>`<span class="chip">${esc(o.nombre)} +$${o.precio}<button onclick="quitarOpcion(${i},${j})">×</button></span>`).join("")}</div>
+  <div>${x.opciones.map((o,j)=>`<span class="chip">${esc(o.nombre)}${o.precio?" +$"+o.precio:""}<button onclick="quitarOpcion(${i},${j})">×</button></span>`).join("")}</div>
   <div class="row cantidad" style="margin-top:8px"><span>Cantidad</span>
   <span><button onclick="cambiarCantidad(${i},-1)">−</button><b> ${x.cantidad} </b>
   <button onclick="cambiarCantidad(${i},1)">+</button></span></div></div>`).join("");
- let sub=total()/1.16;
+ let sub=totalFinal()/1.16;
  subtotalTxt.textContent="$"+sub.toFixed(2);
- ivaTxt.textContent="$"+(total()-sub).toFixed(2);
- totalTxt.textContent="$"+total();
- document.getElementById("cobrar").textContent="Cobrar $"+total();
+ ivaTxt.textContent="$"+(totalFinal()-sub).toFixed(2);
+ totalTxt.innerHTML="$"+totalFinal()+" <small>MXN</small>";
+ document.getElementById("cobrar").textContent="Cobrar $"+totalFinal();
  pintarCambio();guardarMesa();
 }
 function quitarOpcion(i,j){orden[i].opciones.splice(j,1);pintarTicket()}
@@ -444,11 +566,12 @@ function quitar(i){orden.splice(i,1);pintarTicket()}
 function elegirPago(b){pago=b.dataset.pago;
  document.querySelectorAll("aside .pagos button").forEach(x=>x.classList.toggle("activo",x==b));
  zonaEfectivo.style.display=pago=="Efectivo"?"block":"none"}
-function pintarCambio(){cambioTxt.textContent="$"+Math.max(0,Number(recibido.value||0)-total())}
+function pintarCambio(){cambioTxt.textContent="$"+Math.max(0,Number(recibido.value||0)-totalFinal())}
 
 async function registrarVenta(items,tot,metodo,cambio){
  let v={fecha:new Date().toISOString(),cliente:mesaActiva.nombre,items,total:tot,
-  pago:metodo,cambio,cajero:cajeroActual.nombre};
+  pago:metodo,cambio,cajero:cajeroActual.nombre,nota:nota.value,
+  descuento:Number(descuento.value||0),tipoOrden};
  if(DEMO){ventasDemo.push(v);localStorage.setItem("perp_ventas",JSON.stringify(ventasDemo))}
  else{
   let datos={cliente:mesaActiva.nombre,telefono:telefono.value,items,total:tot,pago:metodo,
@@ -461,9 +584,10 @@ async function registrarVenta(items,tot,metodo,cambio){
 }
 async function cobrar(){
  if(!orden.length)return alert("Orden vacía");
- if(pago=="Efectivo"&&Number(recibido.value||0)<total())return alert("Falta dinero, total $"+total());
- let cambio=pago=="Efectivo"?Number(recibido.value)-total():0;
- ultimaVenta=await registrarVenta(orden,total(),pago,cambio);
+ if(pago=="Efectivo"&&Number(recibido.value||0)<totalFinal())
+  return alert("Falta dinero, total $"+totalFinal());
+ let cambio=pago=="Efectivo"?Number(recibido.value)-totalFinal():0;
+ ultimaVenta=await registrarVenta(orden,totalFinal(),pago,cambio);
  if(DEMO){delete mesasDemo[mesaActiva.nombre];localStorage.setItem("perp_abiertas",JSON.stringify(mesasDemo))}
  mesaActiva.id=null;orden=[];
  ticketTxt.textContent=textoTicket(ultimaVenta);
@@ -473,19 +597,22 @@ function textoTicket(v){
  return "🌿 PERPETUO CAFÉ\n"+new Date(v.fecha).toLocaleString()+
   "\n"+v.cliente+" · Cajero: "+v.cajero+"\n"+
   v.items.map(x=>x.cantidad+" x "+x.nombre+" $"+(precioUnitario(x)*x.cantidad)+
-   x.opciones.map(o=>"\n   + "+o.nombre+" $"+o.precio).join("")).join("\n")+
-  "\nTOTAL: $"+v.total+"\nPago: "+v.pago+(v.cambio?"\nCambio: $"+v.cambio:"")+
+   x.opciones.map(o=>"\n   + "+o.nombre+(o.precio?" $"+o.precio:"")).join("")).join("\n")+
+  (v.nota?"\nNota: "+v.nota:"")+
+  (v.descuento?"\nDescuento: "+v.descuento+"%":"")+
+  "\nTOTAL: $"+v.total+" MXN\nPago: "+v.pago+(v.cambio?"\nCambio: $"+v.cambio:"")+
   "\n¡Gracias por su visita!";
 }
 function imprimirTicket(){
- let v=ultimaVenta;if(!v)return;
+ let v=ultimaVenta;
+ if(!v)return mostrarToast("Todavía no hay ticket que imprimir");
  areaImpresion.innerHTML=`<div style="text-align:center"><h2>Perpetuo Café</h2>
   <small>${new Date(v.fecha).toLocaleString()}<br>${esc(v.cliente)} · Cajero: ${esc(v.cajero)}</small></div>
   <hr style="border:0;border-top:2px dashed #999;margin:14px 0">
   ${v.items.map(x=>`<div style="display:flex;justify-content:space-between;margin:8px 0">
    <span>${x.cantidad} x ${esc(x.nombre)}</span><b>$${precioUnitario(x)*x.cantidad}</b></div>`).join("")}
   <hr style="border:0;border-top:2px dashed #999;margin:14px 0">
-  <div style="display:flex;justify-content:space-between;font-size:22px"><b>Total</b><b>$${v.total}</b></div>
+  <div style="display:flex;justify-content:space-between;font-size:22px"><b>Total</b><b>$${v.total} MXN</b></div>
   <div style="display:flex;justify-content:space-between"><span>Pago</span><span>${v.pago}</span></div>
   <p style="text-align:center;margin-top:20px">¡Gracias por su visita! 🌿</p>`;
  window.print();
@@ -544,6 +671,7 @@ async function abrirCorte(){
   <div class="row"><span>💵 Efectivo</span><b>$${suma(x=>x.pago=="Efectivo")}</b></div>
   <div class="row"><span>💳 Tarjeta</span><b>$${suma(x=>x.pago=="Tarjeta")}</b></div>
   <div class="row"><span>📲 Transferencia</span><b>$${suma(x=>x.pago=="Transferencia")}</b></div>
+  <div class="row"><span>▦ QR / App</span><b>$${suma(x=>x.pago=="QR")}</b></div>
   <div class="row" style="font-size:22px;margin:10px 0"><span>Total</span><b>$${suma(()=>true)}</b></div>
   <h4>Por cajero</h4>
   ${Object.entries(porCajero).map(([n,c])=>
@@ -564,17 +692,20 @@ function pintarEditorProductos(){
  let p=productos[editandoProd];if(!p){formProducto.innerHTML="";return}
  formProducto.innerHTML=`
   <label>Nombre</label><input value="${esc(p.nombre)}" oninput="campoProd('nombre',this.value)">
-  <label>Detalle</label><input value="${esc(p.desc||"")}" placeholder="Ej. 300 ml" oninput="campoProd('desc',this.value)">
+  <label>Descripción</label><input value="${esc(p.desc||"")}" oninput="campoProd('desc',this.value)">
   <label>Precio $</label><input type="number" value="${p.precio}" oninput="campoProd('precio',Number(this.value)||0)">
   <label>Categoría</label><input value="${esc(p.categoria)}" oninput="campoProd('categoria',this.value)">
   <label>Opciones</label><select onchange="campoProd('tipo',this.value)">
    <option value="ninguno" ${p.tipo=="ninguno"?"selected":""}>Sin opciones</option>
    <option value="metodo" ${p.tipo=="metodo"?"selected":""}>Método (Flash + exótico)</option>
    <option value="latte" ${p.tipo=="latte"?"selected":""}>Solo grano exótico</option></select>
+  <label class="opcion"><input type="checkbox" ${p.tamanos?"checked":""}
+   onchange="campoProd('tamanos',this.checked?[{ml:355,extra:0},{ml:473,extra:15}]:null)">
+   <span><b>Tamaños 355 / 473 ml</b><br><small>El grande suma $15</small></span></label>
   <label class="opcion"><input type="checkbox" ${p.activo!==false?"checked":""}
    onchange="campoProd('activo',this.checked)"><span><b>Visible en el menú</b></span></label>
   <div style="display:flex;gap:8px;flex-wrap:wrap">
-   <button onclick="guardarMenu();mostrarToast('✅ Guardado');pintarEditorProductos()">💾 Guardar</button>
+   <button onclick="guardarMenu();mostrarToast('✅ Guardado');pintarEditorProductos();pintarMenu();pintarCategorias()">💾 Guardar</button>
    <button class="btnSuave" onclick="moverProducto(-1)">⬆️</button>
    <button class="btnSuave" onclick="moverProducto(1)">⬇️</button>
    <button class="btnRojo" onclick="eliminarProducto()">🗑️ Eliminar</button></div>`;
