@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Perpetuo Café POS</title>
+<style>
+*{box-sizing:border-box}
+:root{--crema:#F4EFE6;--tinta:#1E1B16;--azul:#24425C;--madera:#A9714B;--hoja:#6B7A5E}
+body{font-family:-apple-system,sans-serif;color:var(--tinta);margin:0;min-height:100vh;
+ background:
+ radial-gradient(600px 400px at 10% 0%,rgba(169,113,75,.25),transparent 60%),
+ radial-gradient(700px 500px at 100% 20%,rgba(36,66,92,.22),transparent 60%),
+ radial-gradient(500px 500px at 50% 110%,rgba(107,122,94,.25),transparent 60%),
+ var(--crema)}
+.vidrio{background:rgba(255,255,255,.55);backdrop-filter:blur(14px) saturate(1.4);
+ -webkit-backdrop-filter:blur(14px) saturate(1.4);
+ border:1px solid rgba(255,255,255,.65);border-radius:22px;
+ box-shadow:0 8px 32px rgba(30,27,22,.12)}
+h1,h2,h3{font-family:Georgia,serif;letter-spacing:2px;text-transform:uppercase}
+button{background:var(--azul);color:#fff;border:0;border-radius:14px;padding:11px 16px;font-weight:700;font-size:16px;cursor:pointer}
+button:active{transform:scale(.96)}
+.btnSuave{background:rgba(255,255,255,.6);color:var(--tinta)}
+.btnRojo{background:#b03a2e}
+input,select,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid rgba(30,27,22,.2);
+ font-size:17px;margin:6px 0;font-family:inherit;background:rgba(255,255,255,.75)}
+small{color:#6d675c}
+.pantalla{display:none;min-height:100vh;padding:22px}
+.pantalla.activa{display:block}
+.centro{max-width:760px;margin:0 auto}
+.logoTxt{text-align:center;margin:18px 0}
+.logoTxt .planta{font-size:54px}
+.logoTxt h1{margin:4px 0;font-size:34px}
+.gridCajeros{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.cajeroCard{padding:24px 12px;text-align:center;cursor:pointer}
+.avatar{width:64px;height:64px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;
+ justify-content:center;color:#fff;font-family:Georgia,serif;font-size:28px}
+.pinPuntos{font-size:34px;letter-spacing:12px;text-align:center;min-height:44px}
+.teclado{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:320px;margin:14px auto}
+.teclado button{padding:18px;font-size:24px;background:rgba(255,255,255,.65);color:var(--tinta)}
+.layout{display:grid;grid-template-columns:1fr 360px;gap:16px;padding:16px;min-height:100vh}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px}
+header h1{margin:0;font-size:24px}
+.categorias{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+.categorias button{background:rgba(255,255,255,.55);color:var(--tinta);border-radius:20px}
+.categorias button.activo{background:var(--tinta);color:var(--crema)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card{padding:14px;cursor:pointer;position:relative;min-height:110px}
+.card .precio{color:var(--madera);font-weight:800;font-size:18px}
+.btnMas{position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;padding:0;font-size:22px}
+aside{padding:18px;display:flex;flex-direction:column}
+.item{border-bottom:1px solid rgba(30,27,22,.12);padding:10px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chip{display:inline-block;background:rgba(107,122,94,.2);border-radius:20px;padding:4px 9px;margin:4px 4px 0 0;font-size:13px}
+.chip button{background:none;color:#c0392b;padding:0 0 0 5px}
+.cantidad button{padding:5px 11px}
+.quitar{background:#c0392b;padding:5px 8px}
+.pagos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0}
+.pagos button{background:rgba(255,255,255,.6);color:var(--tinta)}
+.pagos button.activo{background:var(--azul);color:#fff}
+#cobrar{width:100%;padding:18px;font-size:20px;border-radius:18px;margin-top:auto;background:var(--tinta)}
+.total{font-size:26px;font-weight:800}
+.gridMesas{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.mesaCard{padding:26px 12px;text-align:center;cursor:pointer;border:2px solid transparent}
+.mesaCard.ocupada{border-color:var(--madera);background:rgba(169,113,75,.22)}
+.mesaCard .nombre{font-family:Georgia,serif;font-size:21px;font-weight:700;letter-spacing:1px}
+.modal{display:none;position:fixed;inset:0;background:rgba(30,27,22,.45);z-index:50;
+ backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hoja{position:absolute;left:0;right:0;bottom:0;border-radius:22px 22px 0 0;padding:20px;
+ max-height:86vh;overflow:auto;max-width:560px;margin:0 auto;
+ background:rgba(244,239,230,.82);backdrop-filter:blur(18px) saturate(1.4);
+ -webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.7)}
+label.opcion{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.55);
+ border-radius:14px;padding:15px;margin:10px 0;font-size:17px}
+label.opcion input{width:24px;height:24px;accent-color:var(--azul)}
+label.opcion .extra{margin-left:auto;font-weight:800}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160px);opacity:0;
+ background:var(--tinta);color:var(--crema);padding:14px 22px;border-radius:30px;font-weight:700;
+ z-index:90;transition:all .25s;pointer-events:none}
+#toast.ver{transform:translate(-50%,0);opacity:1}
+.listaItem{display:flex;justify-content:space-between;align-items:center;padding:11px;border-radius:14px;cursor:pointer}
+.listaItem.sel{background:rgba(36,66,92,.15);outline:2px solid var(--azul)}
+.listaItem.oculto{opacity:.45}
+@media(max-width:800px){.layout{grid-template-columns:1fr}}
+#areaImpresion{display:none}
+@media print{body>*{display:none!important}#areaImpresion{display:block!important;width:72mm;margin:0 auto;font-family:Georgia,serif;color:#000}}
+</style></head><body>
+
+<!-- LOGIN CORREO (solo con Supabase real) -->
+<div class="pantalla" id="pLogin"><div class="centro vidrio" style="padding:26px;margin-top:8vh">
+<div class="logoTxt"><div class="planta">🌿</div><h1>Perpetuo Café</h1><small>Punto de venta</small></div>
+<input id="correo" type="email" placeholder="Correo">
+<input id="clave" type="password" placeholder="Contraseña">
+<button style="width:100%;padding:16px" onclick="entrarCorreo()">Entrar</button>
+<p id="loginError" style="color:#c0392b"></p></div></div>
+
+<!-- SELECCIONAR CAJERO -->
+<div class="pantalla" id="pCajero"><div class="centro">
+<div class="logoTxt"><div class="planta">🌿</div><h1>Perpetuo Café</h1><small>¿Quién cobra?</small></div>
+<div class="gridCajeros" id="gridCajeros"></div>
+<p style="text-align:center"><small id="notaDemo"></small></p>
+</div></div>
+
+<!-- PIN -->
+<div class="pantalla" id="pPin"><div class="centro vidrio" style="padding:26px;margin-top:6vh;max-width:440px">
+<div class="logoTxt"><div class="avatar" id="pinAvatar">?</div><h2 id="pinNombre">PIN</h2></div>
+<div class="pinPuntos" id="pinPuntos"></div>
+<div class="teclado" id="teclado"></div>
+<button class="btnSuave" style="width:100%" onclick="mostrar('pCajero')">← Cambiar cajero</button>
+</div></div>
+
+<!-- MESAS -->
+<div class="pantalla" id="pMesas"><div class="centro" style="max-width:1000px">
+<header class="vidrio"><span style="font-size:30px">🌿</span>
+<div><h1>Perpetuo Café</h1><small id="quienMesas"></small></div>
+<span style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap">
+<button class="btnSuave" onclick="abrirEditorProductos()">✏️ Productos</button>
+<button class="btnSuave" id="btnCajeros" onclick="abrirEditorCajeros()">👥 Cajeros</button>
+<button class="btnSuave" onclick="abrirCorte()">Corte del día</button>
+<button class="btnSuave" onclick="salirCajero()">Cambiar cajero</button></span></header>
+<h2 style="margin:20px 4px 12px">Mesas</h2>
+<div class="gridMesas" id="gridMesas"></div>
+<button class="btnSuave" style="margin-top:16px" onclick="editarNombresMesas()">✏️ Editar mesas</button>
+</div></div>
+
+<!-- POS -->
+<div id="pPos" style="display:none"><div class="layout">
+<main>
+<header class="vidrio"><span style="font-size:30px">🌿</span>
+<div><h1 id="tituloMesa">Mesa</h1><small id="quienPos"></small></div>
+<button class="btnSuave" style="margin-left:auto" onclick="volverMesas()">🪑 Mesas</button></header>
+<div class="categorias" id="categorias"></div>
+<div class="grid" id="menu"></div>
+</main>
+<aside class="vidrio">
+<h2 style="margin-top:0">Orden actual</h2>
+<input id="cliente" placeholder="Nombre del cliente (opcional)">
+<input id="telefono" type="tel" inputmode="tel" placeholder="WhatsApp (opcional)">
+<div id="ticket"></div>
+<div class="row" style="margin-top:14px"><span>Total</span><span class="total" id="totalTxt">$0</span></div>
+<div class="pagos">
+<button data-pago="Efectivo" class="activo" onclick="elegirPago(this)">💵 Efectivo</button>
+<button data-pago="Tarjeta" onclick="elegirPago(this)">💳 Tarjeta</button>
+<button data-pago="Transferencia" onclick="elegirPago(this)">📲 Transfer.</button></div>
+<div id="zonaEfectivo">
+<input id="recibido" type="number" inputmode="decimal" placeholder="¿Con cuánto paga?" oninput="pintarCambio()">
+<div class="row"><span>Cambio</span><b id="cambioTxt">$0</b></div></div>
+<div style="display:flex;gap:8px;margin:12px 0">
+<button class="btnSuave" style="flex:1" onclick="volverMesas()">💾 Dejar abierta</button>
+<button class="btnSuave" style="flex:1" onclick="abrirDividir()">✂️ Dividir</button>
+<button class="btnRojo" onclick="cancelarMesa()">🗑️</button></div>
+<button id="cobrar" onclick="cobrar()">Cobrar $0</button>
+</aside></div></div>
+
+<!-- MODALES -->
+<div class="modal" id="modalOpciones" onclick="if(event.target==this)this.style.display='none'"><div class="hoja">
+<div class="row"><h3 id="tituloOpciones"></h3><button class="btnSuave" onclick="modalOpciones.style.display='none'">Cerrar</button></div>
+<div id="listaOpciones"></div>
+<button style="width:100%;padding:16px" onclick="confirmarAgregar()">Agregar a la orden</button></div></div>
+
+<div class="modal" id="modalDividir"><div class="hoja">
+<h3>✂️ Dividir cuenta</h3><p><small>Marca lo que paga esta persona</small></p>
+<div id="listaDividir"></div>
+<div class="row" style="font-size:20px;margin:12px 0"><span>A cobrar</span><b id="totalDividir">$0</b></div>
+<div class="pagos" id="pagosDividir">
+<button data-metodo="Efectivo" class="activo" onclick="elegirMetodoDividir(this)">💵 Efectivo</button>
+<button data-metodo="Tarjeta" onclick="elegirMetodoDividir(this)">💳 Tarjeta</button>
+<button data-metodo="Transferencia" onclick="elegirMetodoDividir(this)">📲 Transfer.</button></div>
+<input id="recibidoDividir" type="number" inputmode="decimal" placeholder="¿Con cuánto paga?">
+<button style="width:100%;padding:16px" onclick="confirmarDividir()">Cobrar esta parte</button>
+<button class="btnSuave" style="width:100%;padding:14px;margin-top:8px" onclick="modalDividir.style.display='none'">Cancelar</button>
+</div></div>
+
+<div class="modal" id="modalTicket"><div class="hoja">
+<h3>✅ Cobrado</h3><pre id="ticketTxt" style="font-size:16px;white-space:pre-wrap"></pre>
+<button class="btnSuave" style="width:100%;padding:16px" onclick="imprimirTicket()">🖨️ Imprimir / guardar PDF</button>
+<button style="width:100%;padding:16px;margin-top:10px" onclick="modalTicket.style.display='none';volverMesas()">Nueva orden</button>
+</div></div>
+
+<div class="modal" id="modalCorte" onclick="if(event.target==this)this.style.display='none'"><div class="hoja">
+<div class="row"><h3>Corte del día</h3><button class="btnSuave" onclick="modalCorte.style.display='none'">Cerrar</button></div>
+<div id="corteTxt"></div></div></div>
+
+<div class="modal" id="modalProductos"><div class="hoja" style="max-width:720px">
+<div class="row"><h3>✏️ Productos</h3><button class="btnSuave" onclick="modalProductos.style.display='none'">Cerrar</button></div>
+<button style="width:100%;margin-bottom:10px" onclick="nuevoProducto()">+ Nuevo producto</button>
+<div id="listaProductos"></div><hr style="border:0;border-top:1px solid rgba(0,0,0,.15);margin:16px 0">
+<div id="formProducto"></div></div></div>
+
+<div class="modal" id="modalCajeros"><div class="hoja" style="max-width:720px">
+<div class="row"><h3>👥 Cajeros</h3><button class="btnSuave" onclick="modalCajeros.style.display='none'">Cerrar</button></div>
+<p><small>Solo el admin puede modificar cajeros. Desactiva en vez de borrar pa' conservar el historial.</small></p>
+<button style="width:100%;margin-bottom:10px" onclick="nuevoCajero()">+ Nuevo cajero</button>
+<div id="listaCajeros"></div><hr style="border:0;border-top:1px solid rgba(0,0,0,.15);margin:16px 0">
+<div id="formCajero"></div></div></div>
+
+<div id="toast"></div><div id="areaImpresion"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ===== LLAVES: pega aquí las del proyecto nuevo ===== */
+const SUPABASE_URL="PEGA_AQUI_LA_URL";
+const SUPABASE_KEY="PEGA_AQUI_LA_ANON_KEY";
+const DEMO=SUPABASE_URL.startsWith("PEGA");
+const sb=DEMO?null:window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+const productosDefault=[
+{id:"espresso",nombre:"Espresso",desc:"",precio:45,tipo:"ninguno",categoria:"Café",activo:true},
+{id:"americano",nombre:"Americano",desc:"",precio:55,tipo:"ninguno",categoria:"Café",activo:true},
+{id:"latte",nombre:"Latte",desc:"",precio:65,tipo:"latte",categoria:"Café",activo:true},
+{id:"capuchino",nombre:"Capuchino",desc:"",precio:65,tipo:"latte",categoria:"Café",activo:true},
+{id:"v60",nombre:"V60",desc:"",precio:80,tipo:"metodo",categoria:"Métodos",activo:true},
+{id:"chemex",nombre:"Chemex",desc:"",precio:90,tipo:"metodo",categoria:"Métodos",activo:true},
+{id:"iced",nombre:"Iced Latte",desc:"",precio:75,tipo:"ninguno",categoria:"Fríos",activo:true},
+{id:"coldbrew",nombre:"Cold Brew",desc:"",precio:80,tipo:"ninguno",categoria:"Fríos",activo:true},
+{id:"pan",nombre:"Pan del día",desc:"",precio:40,tipo:"ninguno",categoria:"Panadería",activo:true}];
+let productos=JSON.parse(localStorage.getItem("perp_productos")||"null")||JSON.parse(JSON.stringify(productosDefault));
+let cajerosDemo=JSON.parse(localStorage.getItem("perp_cajeros")||"null")||[
+ {id:"demo-admin",nombre:"Admin",pin:"1234",rol:"admin",color:"#24425C",activo:true},
+ {id:"demo-cajero",nombre:"Cajero",pin:"1111",rol:"cajero",color:"#A9714B",activo:true}];
+let nombresMesas=JSON.parse(localStorage.getItem("perp_mesas")||'["Mesa 1","Mesa 2","Mesa 3","Mesa 4","Mesa 5","Mesa 6","Barra"]');
+let ventasDemo=JSON.parse(localStorage.getItem("perp_ventas")||"[]");
+let mesasDemo=JSON.parse(localStorage.getItem("perp_abiertas")||"{}");
+
+let cajeroActual=null,cajeroElegido=null,pinActual="",pinCallback=null;
+let mesasAbiertas=[],mesaActiva=null,orden=[],categoria="Todo",seleccionado=null,pago="Efectivo";
+let ultimaVenta=null,editandoProd=0,editandoCajero=null,listaCajerosCache=[];
+
+function esc(s){return String(s??"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
+let toastTimer;
+function mostrarToast(m){toast.textContent=m;toast.classList.add("ver");clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>toast.classList.remove("ver"),1800)}
+function mostrar(id){document.querySelectorAll(".pantalla").forEach(p=>p.classList.remove("activa"));
+ pPos.style.display="none";if(id)document.getElementById(id).classList.add("activa")}
+
+/* ===== ARRANQUE Y LOGIN ===== */
+async function arrancar(){
+ if(DEMO){notaDemo.textContent="Modo demo: Admin PIN 1234 · Cajero PIN 1111";cargarCajeros();return}
+ const {data}=await sb.auth.getSession();
+ if(!data.session){mostrar("pLogin");return}
+ await cargarMenuReal();cargarCajeros();
+}
+async function entrarCorreo(){
+ const {error}=await sb.auth.signInWithPassword({email:correo.value,password:clave.value});
+ if(error)loginError.textContent="❌ "+error.message;else location.reload();
+}
+async function cargarMenuReal(){
+ let {data}=await sb.from("menu").select("productos").eq("id",1).single();
+ if(data&&data.productos&&data.productos.length)productos=data.productos;
+}
+async function guardarMenu(){
+ localStorage.setItem("perp_productos",JSON.stringify(productos));
+ if(!DEMO)await sb.from("menu").update({productos,actualizado:new Date().toISOString()}).eq("id",1);
+}
+
+/* ===== CAJEROS Y PIN ===== */
+async function cargarCajeros(){
+ if(DEMO)listaCajerosCache=cajerosDemo.filter(c=>c.activo);
+ else{let {data,error}=await sb.rpc("listar_cajeros");
+  if(error)return mostrarToast("⚠️ "+error.message);listaCajerosCache=data}
+ gridCajeros.innerHTML=listaCajerosCache.map(c=>`
+  <div class="cajeroCard vidrio" onclick="elegirCajero('${c.id}')">
+   <div class="avatar" style="background:${c.color}">${esc(c.nombre[0]||"?")}</div>
+   <b>${esc(c.nombre)}</b><br><small>${c.rol=="admin"?"Admin":"Cajero"}</small></div>`).join("");
+ mostrar("pCajero");
+}
+function elegirCajero(id){
+ cajeroElegido=listaCajerosCache.find(c=>c.id==id);pinActual="";pinCallback=null;
+ pinNombre.textContent=cajeroElegido.nombre;
+ pinAvatar.textContent=cajeroElegido.nombre[0];pinAvatar.style.background=cajeroElegido.color;
+ pintarPin();mostrar("pPin");
+}
+function pintarPin(){pinPuntos.textContent="●".repeat(pinActual.length)}
+teclado.innerHTML=[1,2,3,4,5,6,7,8,9,"C",0,"⌫"].map(n=>
+ `<button onclick="teclaPin('${n}')">${n}</button>`).join("");
+async function teclaPin(n){
+ if(n=="C")pinActual="";else if(n=="⌫")pinActual=pinActual.slice(0,-1);
+ else if(pinActual.length<4)pinActual+=n;
+ pintarPin();
+ if(pinActual.length==4)setTimeout(validarPin,150);
+}
+async function validarPin(){
+ if(pinCallback){let cb=pinCallback;pinCallback=null;cb(pinActual);return}
+ let ok=null;
+ if(DEMO){let c=cajerosDemo.find(x=>x.id==cajeroElegido.id&&x.activo&&x.pin==pinActual);ok=c||null}
+ else{let {data}=await sb.rpc("verificar_cajero",{cajero_id:cajeroElegido.id,pin:pinActual});
+  ok=data&&data[0]?data[0]:null}
+ if(!ok){mostrarToast("❌ PIN incorrecto");pinActual="";pintarPin();return}
+ cajeroActual=ok;mostrarToast("👋 Hola, "+ok.nombre);abrirMesas();
+}
+function pedirPinAdmin(){
+ return new Promise(res=>{
+  cajeroElegido=cajeroActual;pinActual="";pinCallback=res;
+  pinNombre.textContent="PIN de admin";
+  pinAvatar.textContent=cajeroActual.nombre[0];pinAvatar.style.background=cajeroActual.color;
+  pintarPin();mostrar("pPin");
+ });
+}
+function salirCajero(){cajeroActual=null;cargarCajeros()}
+
+/* ===== MESAS ===== */
+async function abrirMesas(){
+ quienMesas.textContent="Cajero: "+cajeroActual.nombre;
+ btnCajeros.style.display=cajeroActual.rol=="admin"?"":"none";
+ if(DEMO)mesasAbiertas=Object.values(mesasDemo);
+ else{let {data}=await sb.from("ordenes").select("*").eq("estado","mesa");mesasAbiertas=data||[]}
+ pintarMesas();mostrar("pMesas");
+}
+function pintarMesas(){
+ gridMesas.innerHTML=nombresMesas.map(n=>{
+  let o=mesasAbiertas.find(x=>x.cliente==n);
+  let mins=o?Math.floor((Date.now()-new Date(o.created_at))/60000):0;
+  return `<div class="mesaCard vidrio ${o?"ocupada":""}" onclick="seleccionarMesa('${esc(n)}')">
+   <div style="font-size:32px">${n=="Barra"?"🍸":"🪑"}</div>
+   <div class="nombre">${esc(n)}</div>
+   ${o?`<b>$${o.total}</b><br><small>${o.items.reduce((s,x)=>s+x.cantidad,0)} productos · ${mins} min<br>Abrió: ${esc(o.cajero||"")}</small>`:"<small>Libre</small>"}
+  </div>`}).join("");
+}
+function editarNombresMesas(){
+ if(cajeroActual.rol!="admin")return mostrarToast("🔒 Solo el admin");
+ let txt=prompt("Mesas separadas por coma:",nombresMesas.join(", "));
+ if(!txt)return;
+ nombresMesas=txt.split(",").map(s=>s.trim()).filter(Boolean);
+ localStorage.setItem("perp_mesas",JSON.stringify(nombresMesas));pintarMesas();
+}
+function seleccionarMesa(nombre){
+ let o=mesasAbiertas.find(x=>x.cliente==nombre);
+ mesaActiva={nombre,id:o?o.id:null,created_at:o?o.created_at:new Date().toISOString()};
+ orden=o?JSON.parse(JSON.stringify(o.items)):[];
+ cliente.value="";telefono.value="";recibido.value="";
+ tituloMesa.textContent=nombre;quienPos.textContent="Cajero: "+cajeroActual.nombre;
+ mostrar(null);pPos.style.display="block";
+ pintarCategorias();pintarMenu();pintarTicket();
+}
+async function guardarMesa(){
+ if(!mesaActiva)return;
+ if(DEMO){
+  if(orden.length)mesasDemo[mesaActiva.nombre]={id:mesaActiva.nombre,cliente:mesaActiva.nombre,
+   items:orden,total:total(),cajero:cajeroActual.nombre,created_at:mesaActiva.created_at};
+  else delete mesasDemo[mesaActiva.nombre];
+  localStorage.setItem("perp_abiertas",JSON.stringify(mesasDemo));return;
+ }
+ if(!orden.length){
+  if(mesaActiva.id){await sb.from("ordenes").delete().eq("id",mesaActiva.id);mesaActiva.id=null}
+ }else if(mesaActiva.id){
+  await sb.from("ordenes").update({items:orden,total:total()}).eq("id",mesaActiva.id);
+ }else{
+  let {data,error}=await sb.from("ordenes").insert({cliente:mesaActiva.nombre,items:orden,
+   total:total(),pago:"Efectivo",origen:"mesa",estado:"mesa",pagada:false,
+   cajero:cajeroActual.nombre,cajero_id:cajeroActual.id}).select().single();
+  if(!error&&data)mesaActiva.id=data.id;
+ }
+}
+async function volverMesas(){await guardarMesa();mesaActiva=null;orden=[];abrirMesas()}
+async function cancelarMesa(){
+ if(cajeroActual.rol!="admin")return mostrarToast("🔒 Cancelar mesa es solo admin");
+ if(!confirm("¿Cancelar la cuenta de "+mesaActiva.nombre+"?"))return;
+ orden=[];await guardarMesa();mostrarToast("🗑️ Mesa cancelada");volverMesas();
+}
+
+/* ===== MENÚ Y ORDEN ===== */
+function pintarCategorias(){
+ let cats=["Todo",...new Set(productos.filter(p=>p.activo!==false).map(p=>p.categoria).filter(Boolean))];
+ if(!cats.includes(categoria))categoria="Todo";
+ categorias.innerHTML=cats.map(c=>
+  `<button class="${c==categoria?"activo":""}" onclick="categoria='${esc(c)}';pintarCategorias();pintarMenu()">${esc(c)}</button>`).join("");
+}
+function pintarMenu(){
+ menu.innerHTML=productos.map((p,i)=>{
+  if(p.activo===false||(categoria!="Todo"&&p.categoria!=categoria))return "";
+  return `<div class="card vidrio" onclick="elegir(${i})"><b>${esc(p.nombre)}</b>
+   ${p.desc?`<br><small>${esc(p.desc)}</small>`:""}<br>
+   <span class="precio">$${p.precio}</span>
+   <button class="btnMas" onclick="event.stopPropagation();elegir(${i})">+</button></div>`;
+ }).join("");
+}
+function elegir(i){
+ seleccionado=i;let p=productos[i];
+ if(p.tipo!="metodo"&&p.tipo!="latte"){confirmarAgregar();return}
+ tituloOpciones.textContent="Opciones para tu "+p.nombre;
+ listaOpciones.innerHTML=
+  (p.tipo=="metodo"?`<label class="opcion"><input type="checkbox" id="opFlash"><span><b>Flash Brew</b></span><span class="extra">+$10</span></label>`:"")+
+  `<label class="opcion"><input type="checkbox" id="opExotico"><span><b>Grano exótico</b></span><span class="extra">+$20</span></label>`;
+ modalOpciones.style.display="block";
+}
+function confirmarAgregar(){
+ let p=productos[seleccionado],opciones=[];
+ let f=document.getElementById("opFlash"),e=document.getElementById("opExotico");
+ if(f&&f.checked)opciones.push({nombre:"Flash Brew",precio:10});
+ if(e&&e.checked)opciones.push({nombre:"Grano exótico",precio:20});
+ orden.push({nombre:p.nombre+(p.desc?" "+p.desc:""),base:p.precio,opciones,cantidad:1,tipo:p.tipo});
+ modalOpciones.style.display="none";pintarTicket();
+ mostrarToast("✓ "+p.nombre+" · Total $"+total());
+}
+function precioUnitario(x){return x.base+x.opciones.reduce((s,o)=>s+o.precio,0)}
+function total(){return orden.reduce((s,x)=>s+precioUnitario(x)*x.cantidad,0)}
+function pintarTicket(){
+ ticket.innerHTML=!orden.length?"<p><small>Toca un producto pa' empezar</small></p>":
+ orden.map((x,i)=>`<div class="item">
+  <div class="row"><b>${esc(x.nombre)}</b>
+  <span><b>$${precioUnitario(x)*x.cantidad}</b>
+  <button class="quitar" onclick="quitar(${i})">×</button></span></div>
+  <div>${x.opciones.map((o,j)=>`<span class="chip">${esc(o.nombre)} +$${o.precio}<button onclick="quitarOpcion(${i},${j})">×</button></span>`).join("")}</div>
+  <div class="row cantidad" style="margin-top:8px"><span>Cantidad</span>
+  <span><button onclick="cambiarCantidad(${i},-1)">−</button><b> ${x.cantidad} </b>
+  <button onclick="cambiarCantidad(${i},1)">+</button></span></div></div>`).join("");
+ totalTxt.textContent="$"+total();
+ document.getElementById("cobrar").textContent="Cobrar $"+total();
+ pintarCambio();guardarMesa();
+}
+function quitarOpcion(i,j){orden[i].opciones.splice(j,1);pintarTicket()}
+function cambiarCantidad(i,c){orden[i].cantidad+=c;if(orden[i].cantidad<=0)orden.splice(i,1);pintarTicket()}
+function quitar(i){orden.splice(i,1);pintarTicket()}
+function elegirPago(b){pago=b.dataset.pago;
+ document.querySelectorAll("aside .pagos button").forEach(x=>x.classList.toggle("activo",x==b));
+ zonaEfectivo.style.display=pago=="Efectivo"?"block":"none"}
+function pintarCambio(){cambioTxt.textContent="$"+Math.max(0,Number(recibido.value||0)-total())}
+
+/* ===== COBRO ===== */
+async function registrarVenta(items,tot,metodo,cambio){
+ let v={fecha:new Date().toISOString(),cliente:mesaActiva.nombre,items,total:tot,
+  pago:metodo,cambio,cajero:cajeroActual.nombre};
+ if(DEMO){ventasDemo.push(v);localStorage.setItem("perp_ventas",JSON.stringify(ventasDemo))}
+ else{
+  let datos={cliente:mesaActiva.nombre,telefono:telefono.value,items,total:tot,pago:metodo,
+   origen:"mesa",estado:"entregada",pagada:true,cambio,
+   cajero:cajeroActual.nombre,cajero_id:cajeroActual.id,cobrado_en:new Date().toISOString()};
+  if(mesaActiva.id&&items===orden)await sb.from("ordenes").update(datos).eq("id",mesaActiva.id);
+  else await sb.from("ordenes").insert(datos);
+ }
+ return v;
+}
+async function cobrar(){
+ if(!orden.length)return alert("Orden vacía");
+ if(pago=="Efectivo"&&Number(recibido.value||0)<total())return alert("Falta dinero, total $"+total());
+ let cambio=pago=="Efectivo"?Number(recibido.value)-total():0;
+ ultimaVenta=await registrarVenta(orden,total(),pago,cambio);
+ if(DEMO){delete mesasDemo[mesaActiva.nombre];localStorage.setItem("perp_abiertas",JSON.stringify(mesasDemo))}
+ mesaActiva.id=null;orden=[];
+ ticketTxt.textContent=textoTicket(ultimaVenta);
+ modalTicket.style.display="block";
+}
+function textoTicket(v){
+ return "🌿 PERPETUO CAFÉ\n"+new Date(v.fecha).toLocaleString()+
+  "\n"+v.cliente+" · Cajero: "+v.cajero+"\n"+
+  v.items.map(x=>x.cantidad+" x "+x.nombre+" $"+(precioUnitario(x)*x.cantidad)+
+   x.opciones.map(o=>"\n   + "+o.nombre+" $"+o.precio).join("")).join("\n")+
+  "\nTOTAL: $"+v.total+"\nPago: "+v.pago+(v.cambio?"\nCambio: $"+v.cambio:"")+
+  "\n¡Gracias por su visita!";
+}
+function imprimirTicket(){
+ let v=ultimaVenta;if(!v)return;
+ areaImpresion.innerHTML=`<div style="text-align:center"><h2>Perpetuo Café</h2>
+  <small>${new Date(v.fecha).toLocaleString()}<br>${esc(v.cliente)} · Cajero: ${esc(v.cajero)}</small></div>
+  <hr style="border:0;border-top:2px dashed #999;margin:14px 0">
+  ${v.items.map(x=>`<div style="display:flex;justify-content:space-between;margin:8px 0">
+   <span>${x.cantidad} x ${esc(x.nombre)}</span><b>$${precioUnitario(x)*x.cantidad}</b></div>`).join("")}
+  <hr style="border:0;border-top:2px dashed #999;margin:14px 0">
+  <div style="display:flex;justify-content:space-between;font-size:22px"><b>Total</b><b>$${v.total}</b></div>
+  <div style="display:flex;justify-content:space-between"><span>Pago</span><span>${v.pago}</span></div>
+  <p style="text-align:center;margin-top:20px">¡Gracias por su visita! 🌿</p>`;
+ window.print();
+}
+
+/* ===== DIVIDIR ===== */
+let metodoDividir="Efectivo";
+function abrirDividir(){
+ if(!orden.length)return mostrarToast("La cuenta está vacía");
+ listaDividir.innerHTML=orden.flatMap((x,i)=>Array.from({length:x.cantidad},()=>`
+  <label class="opcion"><input type="checkbox" class="chkDividir" data-i="${i}" onchange="pintarTotalDividir()">
+  <span><b>${esc(x.nombre)}</b></span><span class="extra">$${precioUnitario(x)}</span></label>`)).join("");
+ totalDividir.textContent="$0";recibidoDividir.value="";
+ modalDividir.style.display="block";
+}
+function seleccionDividir(){let sel={};
+ document.querySelectorAll(".chkDividir:checked").forEach(c=>sel[c.dataset.i]=(sel[c.dataset.i]||0)+1);return sel}
+function pintarTotalDividir(){let sel=seleccionDividir();
+ totalDividir.textContent="$"+Object.entries(sel).reduce((s,[i,c])=>s+precioUnitario(orden[i])*c,0)}
+function elegirMetodoDividir(b){metodoDividir=b.dataset.metodo;
+ document.querySelectorAll("#pagosDividir button").forEach(x=>x.classList.toggle("activo",x==b));
+ recibidoDividir.style.display=metodoDividir=="Efectivo"?"block":"none"}
+async function confirmarDividir(){
+ let sel=seleccionDividir();
+ let items=Object.entries(sel).map(([i,c])=>({...orden[i],cantidad:c}));
+ if(!items.length)return mostrarToast("Marca al menos un producto");
+ let tot=items.reduce((s,x)=>s+precioUnitario(x)*x.cantidad,0);
+ if(metodoDividir=="Efectivo"&&Number(recibidoDividir.value||0)<tot)
+  return mostrarToast("Falta dinero, total $"+tot);
+ let cambio=metodoDividir=="Efectivo"?Number(recibidoDividir.value)-tot:0;
+ ultimaVenta=await registrarVenta(items,tot,metodoDividir,cambio);
+ Object.entries(sel).forEach(([i,c])=>orden[i].cantidad-=c);
+ orden=orden.filter(x=>x.cantidad>0);
+ modalDividir.style.display="none";
+ if(!orden.length){mesaActiva.id=null;if(DEMO){delete mesasDemo[mesaActiva.nombre];
+  localStorage.setItem("perp_abiertas",JSON.stringify(mesasDemo))}}
+ pintarTicket();
+ ticketTxt.textContent=textoTicket(ultimaVenta);
+ modalTicket.style.display="block";
+}
+
+/* ===== CORTE ===== */
+async function abrirCorte(){
+ if(cajeroActual.rol!="admin")return mostrarToast("🔒 El corte es solo admin");
+ modalCorte.style.display="block";corteTxt.innerHTML="<p>Cargando...</p>";
+ let v;
+ if(DEMO){let hoy=new Date().toDateString();
+  v=ventasDemo.filter(x=>new Date(x.fecha).toDateString()==hoy)}
+ else{let inicio=new Date();inicio.setHours(0,0,0,0);
+  let {data}=await sb.from("ordenes").select("*").eq("estado","entregada")
+   .gte("created_at",inicio.toISOString());
+  v=(data||[]).map(o=>({...o,fecha:o.cobrado_en||o.created_at}))}
+ let suma=f=>v.filter(f).reduce((s,x)=>s+Number(x.total),0);
+ let porCajero={};
+ v.forEach(o=>{let c=porCajero[o.cajero||"Sin cajero"]||={n:0,t:0};c.n++;c.t+=Number(o.total)});
+ corteTxt.innerHTML=`
+  <div class="row"><span>Órdenes</span><b>${v.length}</b></div>
+  <div class="row"><span>💵 Efectivo</span><b>$${suma(x=>x.pago=="Efectivo")}</b></div>
+  <div class="row"><span>💳 Tarjeta</span><b>$${suma(x=>x.pago=="Tarjeta")}</b></div>
+  <div class="row"><span>📲 Transferencia</span><b>$${suma(x=>x.pago=="Transferencia")}</b></div>
+  <div class="row" style="font-size:22px;margin:10px 0"><span>Total</span><b>$${suma(()=>true)}</b></div>
+  <h4>Por cajero</h4>
+  ${Object.entries(porCajero).map(([n,c])=>
+   `<div class="row" style="padding:7px 0;border-bottom:1px solid rgba(0,0,0,.1)">
+    <span>${esc(n)} <small>(${c.n} cobros)</small></span><b>$${c.t}</b></div>`).join("")||"<p>Sin ventas hoy</p>"}`;
+}
+
+/* ===== EDITOR PRODUCTOS ===== */
+function abrirEditorProductos(){
+ if(cajeroActual.rol!="admin")return mostrarToast("🔒 Solo el admin");
+ modalProductos.style.display="block";pintarEditorProductos();
+}
+function pintarEditorProductos(){
+ listaProductos.innerHTML=productos.map((p,i)=>`
+  <div class="listaItem ${i==editandoProd?"sel":""} ${p.activo===false?"oculto":""}"
+   onclick="editandoProd=${i};pintarEditorProductos()">
+   <span><b>${esc(p.nombre)}</b><br><small>${esc(p.categoria)} · $${p.precio}</small></span>
+   <span>${p.activo===false?"oculto":""}</span></div>`).join("");
+ let p=productos[editandoProd];if(!p){formProducto.innerHTML="";return}
+ formProducto.innerHTML=`
+  <label>Nombre</label><input value="${esc(p.nombre)}" oninput="campoProd('nombre',this.value)">
+  <label>Detalle</label><input value="${esc(p.desc||"")}" placeholder="Ej. 300 ml" oninput="campoProd('desc',this.value)">
+  <label>Precio $</label><input type="number" value="${p.precio}" oninput="campoProd('precio',Number(this.value)||0)">
+  <label>Categoría</label><input value="${esc(p.categoria)}" oninput="campoProd('categoria',this.value)">
+  <label>Opciones</label><select onchange="campoProd('tipo',this.value)">
+   <option value="ninguno" ${p.tipo=="ninguno"?"selected":""}>Sin opciones</option>
+   <option value="metodo" ${p.tipo=="metodo"?"selected":""}>Método (Flash + exótico)</option>
+   <option value="latte" ${p.tipo=="latte"?"selected":""}>Solo grano exótico</option></select>
+  <label class="opcion"><input type="checkbox" ${p.activo!==false?"checked":""}
+   onchange="campoProd('activo',this.checked)"><span><b>Visible en el menú</b></span></label>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+   <button onclick="guardarMenu();mostrarToast('✅ Guardado');pintarEditorProductos()">💾 Guardar</button>
+   <button class="btnSuave" onclick="moverProducto(-1)">⬆️</button>
+   <button class="btnSuave" onclick="moverProducto(1)">⬇️</button>
+   <button class="btnRojo" onclick="eliminarProducto()">🗑️ Eliminar</button></div>`;
+}
+function campoProd(k,v){productos[editandoProd][k]=v}
+function nuevoProducto(){productos.push({id:crypto.randomUUID(),nombre:"Nuevo producto",desc:"",
+ precio:0,tipo:"ninguno",categoria:"Café",activo:true});
+ editandoProd=productos.length-1;pintarEditorProductos()}
+function eliminarProducto(){if(!confirm("¿Eliminar "+productos[editandoProd].nombre+"?"))return;
+ productos.splice(editandoProd,1);editandoProd=Math.max(0,editandoProd-1);pintarEditorProductos()}
+function moverProducto(d){let j=editandoProd+d;if(j<0||j>=productos.length)return;
+ [productos[editandoProd],productos[j]]=[productos[j],productos[editandoProd]];
+ editandoProd=j;pintarEditorProductos()}
+
+/* ===== EDITOR CAJEROS (ADMIN) ===== */
+async function abrirEditorCajeros(){
+ if(cajeroActual.rol!="admin")return mostrarToast("🔒 Solo el admin");
+ modalCajeros.style.display="block";await pintarEditorCajeros();
+}
+async function pintarEditorCajeros(){
+ let lista;
+ if(DEMO)lista=cajerosDemo;
+ else{let {data}=await sb.rpc("listar_cajeros");lista=data||[]}
+ listaCajerosCache=lista;
+ listaCajeros.innerHTML=lista.map(c=>`
+  <div class="listaItem ${editandoCajero&&editandoCajero.id==c.id?"sel":""} ${c.activo===false?"oculto":""}"
+   onclick='editarCajero(${JSON.stringify(c.id)})'>
+   <span><span class="avatar" style="width:36px;height:36px;font-size:17px;display:inline-flex;vertical-align:middle;background:${c.color}">${esc(c.nombre[0])}</span>
+   <b>${esc(c.nombre)}</b> <small>${c.rol}</small></span>
+   <span>${c.activo===false?"inactivo":""}</span></div>`).join("");
+ pintarFormCajero();
+}
+function editarCajero(id){
+ editandoCajero=DEMO?cajerosDemo.find(c=>c.id==id):listaCajerosCache.find(c=>c.id==id);
+ pintarEditorCajeros();
+}
+function nuevoCajero(){editandoCajero={id:null,nombre:"",rol:"cajero",color:"#6B7A5E",activo:true};pintarFormCajero()}
+function pintarFormCajero(){
+ let c=editandoCajero;
+ if(!c){formCajero.innerHTML="<p><small>Toca un cajero pa' editarlo o crea uno nuevo.</small></p>";return}
+ formCajero.innerHTML=`
+  <label>Nombre</label><input id="cjNombre" value="${esc(c.nombre)}">
+  <label>PIN de 4 dígitos ${c.id?"(déjalo vacío pa' no cambiarlo)":""}</label>
+  <input id="cjPin" inputmode="numeric" maxlength="4" placeholder="••••">
+  <label>Rol</label><select id="cjRol">
+   <option value="cajero" ${c.rol=="cajero"?"selected":""}>Cajero</option>
+   <option value="admin" ${c.rol=="admin"?"selected":""}>Admin</option></select>
+  <label>Color</label><input id="cjColor" type="color" value="${c.color}" style="height:52px">
+  <label class="opcion"><input type="checkbox" id="cjActivo" ${c.activo!==false?"checked":""}>
+   <span><b>Activo</b><br><small>Apágalo cuando alguien ya no trabaje aquí</small></span></label>
+  <button style="width:100%;padding:16px" onclick="guardarCajero()">💾 Guardar cajero</button>`;
+}
+async function guardarCajero(){
+ let nombre=cjNombre.value.trim(),pin=cjPin.value.trim();
+ if(!nombre)return mostrarToast("Ponle nombre");
+ if(!editandoCajero.id&&!/^\d{4}$/.test(pin))return mostrarToast("El PIN nuevo debe ser de 4 dígitos");
+ if(pin&&!/^\d{4}$/.test(pin))return mostrarToast("El PIN debe ser de 4 dígitos");
+ if(DEMO){
+  if(editandoCajero.id){let c=cajerosDemo.find(x=>x.id==editandoCajero.id);
+   Object.assign(c,{nombre,rol:cjRol.value,color:cjColor.value,activo:cjActivo.checked});
+   if(pin)c.pin=pin;
+  }else cajerosDemo.push({id:crypto.randomUUID(),nombre,pin,rol:cjRol.value,
+   color:cjColor.value,activo:cjActivo.checked});
+  localStorage.setItem("perp_cajeros",JSON.stringify(cajerosDemo));
+  mostrarToast("✅ Cajero guardado");pintarEditorCajeros();return;
+ }
+ modalCajeros.style.display="none";
+ let adminPin=await pedirPinAdmin();
+ let {error}=await sb.rpc("guardar_cajero",{admin_id:cajeroActual.id,admin_pin:adminPin,
+  c_id:editandoCajero.id,c_nombre:nombre,c_pin:pin||null,c_rol:cjRol.value,
+  c_color:cjColor.value,c_activo:cjActivo.checked});
+ mostrar(null);pPos.style.display="none";
+ if(error)mostrarToast("⚠️ "+error.message);else mostrarToast("✅ Cajero guardado");
+ abrirMesas();abrirEditorCajeros();
+}
+arrancar();
+</script></body></html>
