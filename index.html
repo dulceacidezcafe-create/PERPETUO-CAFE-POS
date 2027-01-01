@@ -186,7 +186,7 @@ label.opcion .extra{margin-left:auto;font-weight:800}
 <div class="modal" id="modalTicket"><div class="hoja">
 <h3>✅ Cobrado</h3><pre id="ticketTxt" style="font-size:16px;white-space:pre-wrap"></pre>
 <button class="btnSuave" style="width:100%;padding:16px" onclick="imprimirTicket()">🖨️ Imprimir / guardar PDF</button>
-<button style="width:100%;padding:16px;margin-top:10px" onclick="modalTicket.style.display='none';volverMesas()">Nueva orden</button>
+<button style="width:100%;padding:16px;margin-top:10px" onclick="modalTicket.style.display='none';ultimaVenta&&ultimaVenta.cliente=='Para llevar'?seleccionarMesa('Para llevar'):volverMesas()">Nueva orden</button>
 </div></div>
 
 <div class="modal" id="modalCorte" onclick="if(event.target==this)this.style.display='none'"><div class="hoja">
@@ -307,7 +307,7 @@ async function validarPin(){
  else{let {data}=await sb.rpc("verificar_cajero",{cajero_id:cajeroElegido.id,pin:pinActual});
   ok=data&&data[0]?data[0]:null}
  if(!ok){mostrarToast("❌ PIN incorrecto");pinActual="";pintarPin();return}
- cajeroActual=ok;mostrarToast("👋 Hola, "+ok.nombre);abrirMesas();
+ cajeroActual=ok;mostrarToast("👋 Hola, "+ok.nombre);abrirMesas().then(()=>seleccionarMesa("Para llevar"));
 }
 function pedirPinAdmin(){
  return new Promise(res=>{
