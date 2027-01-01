@@ -76,7 +76,6 @@ aside{padding:18px;display:flex;flex-direction:column}
 .gridMesas{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:14px}
 .mesaCard{padding:28px 12px;text-align:center;cursor:pointer;border:2px solid transparent}
 .mesaCard.ocupada{border-color:var(--madera);background:rgba(169,113,75,.22)}
-.mesaCard.rapida{border-color:var(--azul);background:rgba(36,66,92,.16)}
 .mesaCard .nombre{font-family:Georgia,serif;font-size:21px;font-weight:700;letter-spacing:1px}
 .modal{display:none;position:fixed;inset:0;background:rgba(30,27,22,.45);z-index:50;
  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
@@ -124,6 +123,7 @@ label.opcion .extra{margin-left:auto;font-weight:800}
 <header class="vidrio"><div class="logoCirculo">🌿</div>
 <div><h1>Perpetuo Café</h1><small id="quienMesas"></small></div>
 <span style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap">
+<button class="btnSuave" onclick="seleccionarMesa('Para llevar')">🏠 Principal</button>
 <button class="btnSuave" onclick="abrirEditorProductos()">✏️ Productos</button>
 <button class="btnSuave" id="btnCajeros" onclick="abrirEditorCajeros()">👥 Cajeros</button>
 <button class="btnSuave" onclick="abrirCorte()">Corte del día</button>
@@ -136,7 +136,7 @@ label.opcion .extra{margin-left:auto;font-weight:800}
 <div id="pPos" style="display:none"><div class="layout">
 <main>
 <header class="vidrio"><div class="logoCirculo">🌿</div>
-<div><h1 id="tituloMesa">Mesa</h1><small id="quienPos"></small></div>
+<div><h1 id="tituloMesa">Perpetuo Café</h1><small id="quienPos"></small></div>
 <button class="btnSuave" style="margin-left:auto" onclick="volverMesas()">🪑 Mesas</button></header>
 <div class="buscador vidrio"><span>🔍</span>
 <input id="buscador" placeholder="Buscar producto..." oninput="pintarMenu()"></div>
@@ -159,7 +159,7 @@ label.opcion .extra{margin-left:auto;font-weight:800}
 <input id="recibido" type="number" inputmode="decimal" placeholder="¿Con cuánto paga?" oninput="pintarCambio()">
 <div class="row"><span>Cambio</span><b id="cambioTxt">$0</b></div></div>
 <div style="display:flex;gap:8px;margin:12px 0">
-<button class="btnSuave" style="flex:1" onclick="volverMesas()">💾 Dejar abierta</button>
+<button class="btnSuave" id="btnDejar" style="flex:1" onclick="volverMesas()">💾 Dejar abierta</button>
 <button class="btnSuave" style="flex:1" onclick="abrirDividir()">✂️ Dividir</button>
 <button class="btnRojo" onclick="cancelarMesa()">🗑️</button></div>
 <button id="cobrar" onclick="cobrar()">Cobrar $0</button>
@@ -327,12 +327,7 @@ async function abrirMesas(){
  pintarMesas();mostrar("pMesas");
 }
 function pintarMesas(){
- gridMesas.innerHTML=`
-  <div class="mesaCard vidrio rapida" onclick="seleccionarMesa('Para llevar')">
-   <div style="font-size:34px">⚡</div>
-   <div class="nombre">Venta rápida</div>
-   <small>Cobrar directo, sin mesa</small></div>`+
- nombresMesas.map(n=>{
+ gridMesas.innerHTML=nombresMesas.map(n=>{
   let o=mesasAbiertas.find(x=>x.cliente==n);
   let mins=o?Math.floor((Date.now()-new Date(o.created_at))/60000):0;
   return `<div class="mesaCard vidrio ${o?"ocupada":""}" onclick="seleccionarMesa('${esc(n)}')">
@@ -353,7 +348,8 @@ function seleccionarMesa(nombre){
  mesaActiva={nombre,id:o?o.id:null,created_at:o?o.created_at:new Date().toISOString()};
  orden=o?JSON.parse(JSON.stringify(o.items)):[];
  cliente.value="";telefono.value="";recibido.value="";buscador.value="";
- tituloMesa.textContent=nombre=="Para llevar"?"⚡ Venta rápida":nombre;
+ tituloMesa.textContent=nombre=="Para llevar"?"Perpetuo Café":nombre;
+ btnDejar.style.display=nombre=="Para llevar"?"none":"";
  quienPos.textContent="Cajero: "+cajeroActual.nombre;
  mostrar(null);pPos.style.display="block";
  pintarCategorias();pintarMenu();pintarTicket();
