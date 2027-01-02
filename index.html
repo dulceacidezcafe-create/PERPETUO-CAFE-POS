@@ -307,6 +307,15 @@ const productosDefault=[
 {id:"cold-brew",nombre:"Cold Brew 470ml",precio:60,tipo:"ninguno",categoria:"Café Artesanal",activo:true},
 {id:"cold-brew-latte",nombre:"Cold Brew Latte 470ml",precio:70,tipo:"ninguno",categoria:"Café Artesanal",activo:true,opciones:opAvena}];
 let productos=JSON.parse(localStorage.getItem("perp_productos3")||"null")||JSON.parse(JSON.stringify(productosDefault));
+const opCaliente=[{nombre:"Sin azúcar",precio:0},{nombre:"Con miel",precio:0},{nombre:"Extra caliente",precio:0},{nombre:"Tibio",precio:0}];
+const opFria=[{nombre:"Sin azúcar",precio:0},{nombre:"Con miel",precio:0},{nombre:"Extra hielo",precio:0},{nombre:"Poco hielo",precio:0},{nombre:"Sin hielo",precio:0}];
+const opFrappe=[{nombre:"Sin azúcar",precio:0},{nombre:"Sin crema batida",precio:0},{nombre:"Extra hielo",precio:0}];
+const OPCIONES_BEBIDAS={espresso:opCaliente,americano:opCaliente,te:opCaliente,tisana:opCaliente,"tisana-helada":opFria,"te-helado":opFria,"cold-brew":opFria,"frappe-clasico":opFrappe,"frappe-moka":opFrappe,"frappe-caramelo":opFrappe,"frappe-oreo":opFrappe,"frappe-perpetuo":opFrappe,"frappe-chai":opFrappe,"tisana-frappe":opFrappe,"frappe-griego":opFrappe};
+productos.forEach(p=>{
+ if(OPCIONES_BEBIDAS[p.id])p.opciones=OPCIONES_BEBIDAS[p.id];
+ else if(p.categoria=="Bebidas calientes"&&p.opciones&&!p.opciones.some(o=>o.nombre=="Sin azúcar"))p.opciones=[...p.opciones,...opCaliente];
+ else if(p.categoria=="Bebidas frías"&&p.opciones&&!p.opciones.some(o=>o.nombre=="Sin azúcar"))p.opciones=[...p.opciones,...opFria];
+});
 let cajerosDemo=JSON.parse(localStorage.getItem("perp_cajeros")||"null")||[
  {id:"demo-admin",nombre:"Admin",pin:"1234",rol:"admin",color:"#24425C",activo:true},
  {id:"demo-cajero",nombre:"Cajero",pin:"1111",rol:"cajero",color:"#A9714B",activo:true}];
@@ -578,14 +587,13 @@ function textoTicket(v){
   (v.nota?"\nNota: "+v.nota:"")+(v.descuento?"\nDescuento: "+v.descuento+"%":"")+
   "\nTOTAL: $"+v.total+" MXN\nPago: "+v.pago+(v.cambio?"\nCambio: $"+v.cambio:"")+"\n¡Gracias por su visita!";
 }
-const CATS_COCINA=["Entre Panes","Chilaquiles & Huevito","Clásicos ligeros"];
 function esCocina(x){
- let cat=x.categoria;
- if(!cat){let p=productos.find(p=>x.nombre.startsWith(p.nombre));cat=p?p.categoria:""}
- return CATS_COCINA.includes(cat);
+ let n=x.nombre.toLowerCase();
+ return ["sándwich","bagel","croissant","chilaquiles","huevo","fruta","flan","brownie","pieza de pan","galleta"].some(k=>n.includes(k));
 }
 function imprimirComanda(destino){
- let fuente=orden.length?orden:((mesasDemo[mesaActiva.nombre]||{}).items||[]);
+ let abierta=mesasAbiertas.find(m=>m.cliente==mesaActiva.nombre);
+ let fuente=orden.length?orden:((abierta||mesasDemo[mesaActiva.nombre]||{}).items||[]);
  let items=fuente.filter(x=>esCocina(x)==(destino=="cocina"));
  if(!items.length)return mostrarToast(destino=="cocina"?"🍳 Nada pa' cocina":"☕ Nada pa' barra");
  areaImpresion.innerHTML=`<div style="text-align:center">
