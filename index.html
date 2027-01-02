@@ -312,9 +312,10 @@ const opFria=[{nombre:"Sin azúcar",precio:0},{nombre:"Con miel",precio:0},{nomb
 const opFrappe=[{nombre:"Sin azúcar",precio:0},{nombre:"Sin crema batida",precio:0},{nombre:"Extra hielo",precio:0}];
 const OPCIONES_BEBIDAS={espresso:opCaliente,americano:opCaliente,te:opCaliente,tisana:opCaliente,"tisana-helada":opFria,"te-helado":opFria,"cold-brew":opFria,"frappe-clasico":opFrappe,"frappe-moka":opFrappe,"frappe-caramelo":opFrappe,"frappe-oreo":opFrappe,"frappe-perpetuo":opFrappe,"frappe-chai":opFrappe,"tisana-frappe":opFrappe,"frappe-griego":opFrappe};
 productos.forEach(p=>{
- if(OPCIONES_BEBIDAS[p.id])p.opciones=OPCIONES_BEBIDAS[p.id];
- else if(p.categoria=="Bebidas calientes"&&p.opciones&&!p.opciones.some(o=>o.nombre=="Sin azúcar"))p.opciones=[...p.opciones,...opCaliente];
- else if(p.categoria=="Bebidas frías"&&p.opciones&&!p.opciones.some(o=>o.nombre=="Sin azúcar"))p.opciones=[...p.opciones,...opFria];
+ let notas=OPCIONES_BEBIDAS[p.id]||(p.categoria=="Bebidas calientes"?opCaliente:p.categoria=="Bebidas frías"?opFria:null);
+ if(!notas)return;
+ p.opciones=p.opciones||[];
+ notas.forEach(o=>{if(!p.opciones.some(x=>x.nombre==o.nombre))p.opciones.push(o)});
 });
 let cajerosDemo=JSON.parse(localStorage.getItem("perp_cajeros")||"null")||[
  {id:"demo-admin",nombre:"Admin",pin:"1234",rol:"admin",color:"#24425C",activo:true},
@@ -511,17 +512,24 @@ function pintarMenu(){
 }
 function elegir(i){
  seleccionado=i;let p=productos[i];
- if(!p.opciones||!p.opciones.length){confirmarAgregar();return}
+ if(!(p.sabores&&p.sabores.length)&&!(p.opciones&&p.opciones.length)){confirmarAgregar();return}
  tituloOpciones.textContent="Opciones para tu "+p.nombre;
- listaOpciones.innerHTML=p.opciones.map((o,j)=>
-  `<label class="opcion"><input type="checkbox" class="opCheck" data-j="${j}">
-   <span><b>${esc(o.nombre)}</b></span>
-   <span class="extra">${o.precio?"+$"+o.precio:"$0"}</span></label>`).join("");
+ listaOpciones.innerHTML=
+  (p.sabores&&p.sabores.length?`<p><small>Elige un sabor</small></p>`+p.sabores.map((o,j)=>
+   `<label class="opcion"><input type="radio" name="sabor" class="saborCheck" data-j="${j}">
+    <span><b>${esc(o.nombre)}</b></span>
+    <span class="extra">${o.precio?"+$"+o.precio:"$0"}</span></label>`).join(""):"")+
+  (p.opciones&&p.opciones.length?`<p><small>Notas</small></p>`+p.opciones.map((o,j)=>
+   `<label class="opcion"><input type="checkbox" class="opCheck" data-j="${j}">
+    <span><b>${esc(o.nombre)}</b></span>
+    <span class="extra">${o.precio?"+$"+o.precio:"$0"}</span></label>`).join(""):"");
  modalOpciones.style.display="block";
 }
 function confirmarAgregar(){
  let p=productos[seleccionado],opciones=[];
  document.querySelectorAll(".opCheck:checked").forEach(c=>opciones.push(p.opciones[c.dataset.j]));
+ let s=document.querySelector(".saborCheck:checked");
+ if(s)opciones.unshift(p.sabores[s.dataset.j]);
  let t=p.tamanos&&p.tamanos[tamanoSel[seleccionado]||0];
  let nombreItem=p.nombre+(t?" "+t.ml+" ml":"");
  let claveOp=opciones.map(o=>o.nombre).sort().join("|");
@@ -691,6 +699,8 @@ function pintarEditorProductos(){
   ${p.foto?`<button class="btnSuave" onclick="campoProd('foto','');pintarEditorProductos()">Quitar foto</button>`:""}
   <label>Precio $</label><input type="number" value="${p.precio}" oninput="campoProd('precio',Number(this.value)||0)">
   <label>Categoría</label><input value="${esc(p.categoria)}" oninput="campoProd('categoria',this.value)">
+  <label>Sabores, uno por línea (precio opcional con |)</label>
+  <textarea rows="6" placeholder="Frutos rojos&#10;Manzana canela" oninput="campoSabores(this.value)">${esc((p.sabores||[]).map(o=>o.nombre+(o.precio?" | "+o.precio:"")).join("\n"))}</textarea>
   <label class="opcion"><input type="checkbox" ${p.tamanos?"checked":""} onchange="campoProd('tamanos',this.checked?[{ml:355,extra:0},{ml:473,extra:15}]:null)">
    <span><b>Tamaños 355 / 473 ml</b><br><small>El grande suma $15</small></span></label>
   <label class="opcion"><input type="checkbox" ${p.activo!==false?"checked":""} onchange="campoProd('activo',this.checked)"><span><b>Visible en el menú</b></span></label>
@@ -701,6 +711,12 @@ function pintarEditorProductos(){
    <button class="btnRojo" onclick="eliminarProducto()">🗑️ Eliminar</button></div>`;
 }
 function campoProd(k,v){productos[editandoProd][k]=v}
+function campoSabores(txt){
+ productos[editandoProd].sabores=txt.split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{
+  let [nombre,precio]=l.split("|").map(s=>s.trim());
+  return {nombre,precio:Number(precio)||0};
+ });
+}
 function nuevoProducto(){productos.push({id:crypto.randomUUID(),nombre:"Nuevo producto",desc:"",precio:0,tipo:"ninguno",categoria:"Entre Panes",activo:true});editandoProd=productos.length-1;pintarEditorProductos()}
 function eliminarProducto(){if(!confirm("¿Eliminar "+productos[editandoProd].nombre+"?"))return;productos.splice(editandoProd,1);editandoProd=Math.max(0,editandoProd-1);pintarEditorProductos()}
 function moverProducto(d){let j=editandoProd+d;if(j<0||j>=productos.length)return;[productos[editandoProd],productos[j]]=[productos[j],productos[editandoProd]];editandoProd=j;pintarEditorProductos()}
