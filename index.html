@@ -579,8 +579,15 @@ function textoTicket(v){
   "\nTOTAL: $"+v.total+" MXN\nPago: "+v.pago+(v.cambio?"\nCambio: $"+v.cambio:"")+"\n¡Gracias por su visita!";
 }
 const CATS_COCINA=["Entre Panes","Chilaquiles & Huevito","Clásicos ligeros"];
+const CATS_COCINA=["Entre Panes","Chilaquiles & Huevito","Clásicos ligeros"];
+function esCocina(x){
+ let cat=x.categoria;
+ if(!cat){let p=productos.find(p=>x.nombre.startsWith(p.nombre));cat=p?p.categoria:""}
+ return CATS_COCINA.includes(cat);
+}
 function imprimirComanda(destino){
- let items=orden.filter(x=>CATS_COCINA.includes(x.categoria)==(destino=="cocina"));
+ let fuente=orden.length?orden:((mesasDemo[mesaActiva.nombre]||{}).items||[]);
+ let items=fuente.filter(x=>esCocina(x)==(destino=="cocina"));
  if(!items.length)return mostrarToast(destino=="cocina"?"🍳 Nada pa' cocina":"☕ Nada pa' barra");
  areaImpresion.innerHTML=`<div style="text-align:center">
   <h2>${destino=="cocina"?"🍳 COCINA":"☕ BARRA"}</h2>
