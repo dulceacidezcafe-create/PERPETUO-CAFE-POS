@@ -5,28 +5,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-:root{--crema:#F4EFE6;--tinta:#1E1B16;--azul:#24425C;--madera:#A9714B;--hoja:#6B7A5E}
-body{font-family:-apple-system,sans-serif;color:var(--tinta);margin:0;min-height:100vh;
- background:
- radial-gradient(650px 420px at 8% 0%,rgba(169,113,75,.28),transparent 60%),
- radial-gradient(750px 520px at 102% 15%,rgba(36,66,92,.25),transparent 60%),
- radial-gradient(560px 560px at 45% 112%,rgba(107,122,94,.28),transparent 60%),
- var(--crema)}
-body::before{content:"🌿";position:fixed;right:-30px;bottom:-70px;font-size:380px;
- opacity:.08;pointer-events:none;transform:rotate(-18deg)}
-body::after{content:"🌿";position:fixed;left:180px;top:-90px;font-size:260px;
- opacity:.05;pointer-events:none;transform:rotate(24deg)}
-.vidrio{background:rgba(255,255,255,.55);backdrop-filter:blur(14px) saturate(1.4);
- -webkit-backdrop-filter:blur(14px) saturate(1.4);
- border:1px solid rgba(255,255,255,.65);border-radius:22px;
- box-shadow:0 8px 32px rgba(30,27,22,.12)}
-h1,h2,h3{font-family:Georgia,serif;letter-spacing:2px;text-transform:uppercase}
-button{background:var(--azul);color:#fff;border:0;border-radius:14px;padding:11px 16px;font-weight:700;font-size:16px;cursor:pointer}
+:root{--crema:#F3EDE3;--tinta:#1A1512;--azul:#12365E;--madera:#A9714B;--hoja:#6B7A5E;--bronce:#8A5A33}
+body{font-family:Inter,-apple-system,sans-serif;color:var(--tinta);margin:0;min-height:100vh;background:radial-gradient(650px 420px at 8% 0%,rgba(169,113,75,.28),transparent 60%),radial-gradient(750px 520px at 102% 15%,rgba(36,66,92,.25),transparent 60%),radial-gradient(560px 560px at 45% 112%,rgba(107,122,94,.28),transparent 60%),var(--crema)}
+body::before{content:"🌿";position:fixed;right:-30px;bottom:-70px;font-size:380px;opacity:.08;pointer-events:none;transform:rotate(-18deg)}
+body::after{content:"🌿";position:fixed;left:180px;top:-90px;font-size:260px;opacity:.05;pointer-events:none;transform:rotate(24deg)}
+.vidrio{background:rgba(251,248,242,.72);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.65);border-radius:22px;box-shadow:0 10px 36px rgba(30,27,22,.13),inset 0 1px 0 rgba(255,255,255,.8)}
+h1,h2,h3,.card b,.mesaCard .nombre,.avatar{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600}
+h1,h2,h3{letter-spacing:3px;text-transform:uppercase}
+button{background:var(--azul);color:#fff;border:0;border-radius:14px;padding:11px 16px;font-weight:700;font-size:16px;cursor:pointer;transition:transform .15s,box-shadow .15s}
 button:active{transform:scale(.96)}
 .btnSuave{background:rgba(255,255,255,.6);color:var(--tinta)}
 .btnRojo{background:#b03a2e}
-input,select,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid rgba(30,27,22,.2);
- font-size:17px;margin:6px 0;font-family:inherit;background:rgba(255,255,255,.75)}
+input,select,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid rgba(30,27,22,.2);font-size:17px;margin:6px 0;font-family:inherit;background:rgba(255,255,255,.75)}
 small{color:#6d675c}
 .pantalla{display:none;min-height:100vh;padding:22px}
 .pantalla.activa{display:block}
@@ -36,8 +26,7 @@ small{color:#6d675c}
 .logoTxt h1{margin:4px 0;font-size:34px}
 .gridCajeros{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;max-width:760px;margin:0 auto}
 .cajeroCard{padding:24px 12px;text-align:center;cursor:pointer}
-.avatar{width:64px;height:64px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;
- justify-content:center;color:#fff;font-family:Georgia,serif;font-size:28px}
+.avatar{width:64px;height:64px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:28px}
 .pinPuntos{font-size:34px;letter-spacing:12px;text-align:center;min-height:44px}
 .teclado{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:320px;margin:14px auto}
 .teclado button{padding:18px;font-size:24px;background:rgba(255,255,255,.65);color:var(--tinta)}
@@ -45,51 +34,46 @@ small{color:#6d675c}
 .sidebar{padding:20px 14px;display:flex;flex-direction:column}
 .sidebar .logo{text-align:center;margin-bottom:8px}
 .sidebar .logo .planta{font-size:46px}
-.sidebar .logo h1{font-size:21px;margin:2px 0}
+.sidebar .logo h1{font-size:28px;margin:2px 0;letter-spacing:4px}
 .sidebar .logo small{letter-spacing:3px;text-transform:uppercase}
 .nav{margin-top:18px;display:flex;flex-direction:column;gap:6px}
 .nav button{background:none;color:var(--tinta);text-align:left;padding:13px 14px;border-radius:14px;font-size:16px}
-.nav button.activo{background:rgba(36,66,92,.16);outline:1px solid rgba(36,66,92,.35)}
-.perfil{margin-top:auto;padding-top:16px;border-top:1px solid rgba(30,27,22,.12);
- display:flex;gap:10px;align-items:center}
+.nav button.activo{background:linear-gradient(135deg,#2B211A,#120D0A);color:#fff;box-shadow:0 8px 20px rgba(26,21,18,.3)}
+.perfil{margin-top:auto;padding-top:16px;border-top:1px solid rgba(30,27,22,.12);display:flex;gap:10px;align-items:center}
 .perfil .avatar{width:46px;height:46px;font-size:20px;margin:0}
 .puntoVerde{width:10px;height:10px;border-radius:50%;background:#3d9970;display:inline-block}
 .topbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 18px}
-.topbar h1{margin:0;font-size:23px}
+.topbar h1{margin:0;font-size:32px;text-shadow:0 1px 0 rgba(255,255,255,.7)}
 .buscador{display:flex;align-items:center;gap:8px;padding:4px 16px;border-radius:18px;flex:1;min-width:200px}
 .buscador input{border:0;background:none;margin:0;padding:12px 0}
 .buscador input:focus{outline:none}
 .iconoBtn{width:46px;height:46px;border-radius:50%;padding:0;font-size:20px;background:rgba(255,255,255,.6);color:var(--tinta)}
 #selectorMesa{width:auto;margin:0;padding:12px 14px;font-weight:700}
 .categorias{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
-.categorias button{background:rgba(255,255,255,.55);color:var(--tinta);border-radius:20px;
- backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.categorias button.activo{background:var(--tinta);color:var(--crema)}
+.categorias button{background:rgba(255,255,255,.55);color:var(--tinta);border-radius:20px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.categorias button.activo,.tamanos button.activo,.toggle button.activo{background:linear-gradient(135deg,#1B4A7A,#0E2C4E);color:#fff;box-shadow:0 6px 16px rgba(18,54,94,.35),inset 0 1px 0 rgba(255,255,255,.25)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:14px}
-.card{overflow:hidden;cursor:pointer;position:relative;padding:0}
-.card .foto{height:132px;display:flex;align-items:center;justify-content:center;font-size:64px;
- background:linear-gradient(135deg,rgba(169,113,75,.4),rgba(36,66,92,.28))}
+.card{overflow:hidden;cursor:pointer;position:relative;padding:0;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(30,27,22,.18)}
+.card .foto{height:132px;display:flex;align-items:center;justify-content:center;font-size:64px;background:linear-gradient(135deg,rgba(169,113,75,.4),rgba(36,66,92,.28));position:relative}
+.card .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(26,21,18,.28))}
 .card .foto img{width:100%;height:100%;object-fit:cover}
 .planta img{width:74px;height:74px;object-fit:contain}
 .sidebar .logo .planta img{width:64px;height:64px}
 .fotoPreview{width:100%;height:150px;object-fit:cover;border-radius:14px;margin:8px 0}
 .card .info{padding:12px 14px 16px}
-.card b{font-family:Georgia,serif;font-size:17px;letter-spacing:1px;text-transform:uppercase}
+.card b{font-size:22px;letter-spacing:1.5px;text-transform:uppercase}
 .card .desc{color:#6d675c;font-size:13px;min-height:32px}
-.card .precio{color:var(--tinta);font-weight:800;font-size:19px}
-.card .precio small{font-weight:600}
-.btnMas{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;
- padding:0;font-size:24px;background:rgba(255,255,255,.85);color:var(--tinta);
- box-shadow:0 4px 14px rgba(30,27,22,.25)}
+.card .precio,.total,.sidebar .logo h1{background:linear-gradient(120deg,#6E4423,#B07D4F 45%,#8A5A33 70%,#C49A6C);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.card .precio{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;font-weight:700}
+.card .precio small{font-family:Inter,sans-serif;font-size:13px;-webkit-text-fill-color:#8A5A33}
+.btnMas{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;padding:0;font-size:24px;background:#fff;color:var(--tinta);box-shadow:0 6px 16px rgba(26,21,18,.3);z-index:2}
 .tamanos{display:flex;gap:6px;margin:8px 0}
-.tamanos button{background:rgba(255,255,255,.6);color:var(--tinta);padding:6px 12px;
- border-radius:20px;font-size:13px}
-.tamanos button.activo{background:var(--azul);color:#fff}
+.tamanos button{background:rgba(255,255,255,.6);color:var(--tinta);padding:6px 12px;border-radius:20px;font-size:13px}
 aside{padding:18px;display:flex;flex-direction:column}
-.toggle{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(255,255,255,.5);
- border-radius:16px;padding:5px;margin:10px 0}
+aside h2{text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.toggle{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(255,255,255,.5);border-radius:16px;padding:5px;margin:10px 0}
 .toggle button{background:none;color:var(--tinta);border-radius:12px}
-.toggle button.activo{background:var(--tinta);color:var(--crema)}
 .item{border-bottom:1px solid rgba(30,27,22,.12);padding:10px 0}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .chip{display:inline-block;background:rgba(107,122,94,.2);border-radius:20px;padding:4px 9px;margin:4px 4px 0 0;font-size:13px}
@@ -98,97 +82,32 @@ aside{padding:18px;display:flex;flex-direction:column}
 .quitar{background:#c0392b;padding:5px 8px}
 .pagos{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin:12px 0}
 .pagos button{background:rgba(255,255,255,.6);color:var(--tinta);padding:12px 4px;font-size:14px}
-.pagos button.activo{background:var(--azul);color:#fff}
-#cobrar{flex:1;padding:18px;font-size:19px;border-radius:18px;background:var(--tinta)}
+.pagos button.activo{background:rgba(18,54,94,.1);color:var(--azul);outline:2px solid var(--azul)}
+#cobrar{flex:1;padding:18px;font-size:19px;border-radius:18px;background:linear-gradient(135deg,#2B211A,#120D0A);letter-spacing:2px;text-transform:uppercase;box-shadow:0 10px 24px rgba(26,21,18,.35),inset 0 1px 0 rgba(255,255,255,.18)}
 #guardar{padding:18px;font-size:17px;border-radius:18px;background:rgba(255,255,255,.65);color:var(--tinta)}
-.total{font-size:27px;font-weight:800}
+.total{font-family:"Cormorant Garamond",Georgia,serif;font-size:36px;font-weight:700}
+.total small{font-family:Inter,sans-serif;font-size:14px;-webkit-text-fill-color:#8A5A33}
 .gridMesas{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:14px}
 .mesaCard{padding:28px 12px;text-align:center;cursor:pointer;border:2px solid transparent}
 .mesaCard.ocupada{border-color:var(--madera);background:rgba(169,113,75,.22)}
-.mesaCard .nombre{font-family:Georgia,serif;font-size:21px;font-weight:700;letter-spacing:1px}
+.mesaCard .nombre{font-size:21px;font-weight:700;letter-spacing:1px}
 header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px}
 header h1{margin:0;font-size:24px}
-.logoCirculo{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.7);
- display:flex;align-items:center;justify-content:center;font-size:28px;border:1px solid rgba(255,255,255,.8)}
-.modal{display:none;position:fixed;inset:0;background:rgba(30,27,22,.45);z-index:50;
- backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.hoja{position:absolute;left:0;right:0;bottom:0;border-radius:22px 22px 0 0;padding:20px;
- max-height:86vh;overflow:auto;max-width:560px;margin:0 auto;
- background:rgba(244,239,230,.85);backdrop-filter:blur(18px) saturate(1.4);
- -webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.7)}
-label.opcion{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.55);
- border-radius:14px;padding:15px;margin:10px 0;font-size:17px}
+.logoCirculo{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;font-size:28px;border:1px solid rgba(255,255,255,.8)}
+.modal{display:none;position:fixed;inset:0;background:rgba(30,27,22,.45);z-index:50;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hoja{position:absolute;left:0;right:0;bottom:0;border-radius:22px 22px 0 0;padding:20px;max-height:86vh;overflow:auto;max-width:560px;margin:0 auto;background:rgba(244,239,230,.85);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.7)}
+label.opcion{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.55);border-radius:14px;padding:15px;margin:10px 0;font-size:17px}
 label.opcion input{width:24px;height:24px;accent-color:var(--azul)}
 label.opcion input[type=file]{width:auto;height:auto}
 label.opcion .extra{margin-left:auto;font-weight:800}
-#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160px);opacity:0;
- background:var(--tinta);color:var(--crema);padding:14px 22px;border-radius:30px;font-weight:700;
- z-index:90;transition:all .25s;pointer-events:none}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160px);opacity:0;background:var(--tinta);color:var(--crema);padding:14px 22px;border-radius:30px;font-weight:700;z-index:90;transition:all .25s;pointer-events:none}
 #toast.ver{transform:translate(-50%,0);opacity:1}
 .listaItem{display:flex;justify-content:space-between;align-items:center;padding:11px;border-radius:14px;cursor:pointer}
 .listaItem.sel{background:rgba(36,66,92,.15);outline:2px solid var(--azul)}
 .listaItem.oculto{opacity:.45}
-@media(max-width:1100px){.shell{grid-template-columns:1fr}.sidebar{flex-direction:row;flex-wrap:wrap;align-items:center}
- .nav{flex-direction:row;flex-wrap:wrap;margin-top:0}.perfil{margin:0 0 0 auto;border:0;padding:0}}
+@media(max-width:1100px){.shell{grid-template-columns:1fr}.sidebar{flex-direction:row;flex-wrap:wrap;align-items:center}.nav{flex-direction:row;flex-wrap:wrap;margin-top:0}.perfil{margin:0 0 0 auto;border:0;padding:0}}
 #areaImpresion{display:none}
-@media print{
- body{background:#fff!important}
- body::before,body::after{display:none!important}
- body>*{display:none!important}
- #areaImpresion{display:block!important;width:72mm;margin:0 auto;
-  font-family:Georgia,serif;color:#000}
- @page{margin:8mm}
-}
-/* ===== FUENTE Y COLORES DEL MOCKUP ===== */
-:root{--crema:#F3EDE3;--tinta:#1A1512;--azul:#12365E;--bronce:#8A5A33}
-body{font-family:Inter,-apple-system,sans-serif}
-h1,h2,h3,.card b,.mesaCard .nombre,.avatar{
- font-family:"Cormorant Garamond",Georgia,serif;font-weight:600}
-h1,h2,h3{letter-spacing:3px}
-.topbar h1{font-size:32px}
-.sidebar .logo h1{font-size:28px;letter-spacing:4px}
-.card b{font-size:22px;letter-spacing:1.5px}
-.card .precio{font-family:"Cormorant Garamond",Georgia,serif;
- font-size:30px;font-weight:700;color:var(--bronce)}
-.card .precio small{font-family:Inter,sans-serif;font-size:13px;color:var(--bronce)}
-.total{font-family:"Cormorant Garamond",Georgia,serif;
- font-size:36px;font-weight:700;color:var(--bronce)}
-.total small{font-family:Inter,sans-serif;font-size:14px;color:var(--tinta)}
-.categorias button.activo{background:var(--azul);color:#fff}
-.tamanos button.activo{background:var(--azul);color:#fff}
-.toggle button.activo{background:var(--azul);color:#fff}
-.nav button.activo{background:var(--tinta);color:#fff;outline:none}
-#cobrar{background:var(--tinta);letter-spacing:2px;text-transform:uppercase}
-.pagos button.activo{background:rgba(18,54,94,.1);color:var(--azul);
- outline:2px solid var(--azul)}
-button{background:var(--azul)}
-.btnSuave{background:rgba(255,255,255,.6);color:var(--tinta)}
-.btnRojo{background:#b03a2e}
-.btnMas{background:#fff;color:var(--tinta)}
-.vidrio{background:rgba(251,248,242,.72)}
- /* ===== ACABADO PREMIUM ===== */
-.card .precio,.total,.sidebar .logo h1{
- background:linear-gradient(120deg,#6E4423,#B07D4F 45%,#8A5A33 70%,#C49A6C);
- -webkit-background-clip:text;background-clip:text;
- -webkit-text-fill-color:transparent;color:transparent}
-.card .precio small,.total small{-webkit-text-fill-color:#8A5A33}
-.topbar h1,aside h2{text-shadow:0 1px 0 rgba(255,255,255,.7)}
-.categorias button.activo,.tamanos button.activo,.toggle button.activo{
- background:linear-gradient(135deg,#1B4A7A,#0E2C4E);
- box-shadow:0 6px 16px rgba(18,54,94,.35),inset 0 1px 0 rgba(255,255,255,.25)}
-#cobrar{background:linear-gradient(135deg,#2B211A,#120D0A);
- box-shadow:0 10px 24px rgba(26,21,18,.35),inset 0 1px 0 rgba(255,255,255,.18)}
-.nav button.activo{background:linear-gradient(135deg,#2B211A,#120D0A);
- box-shadow:0 8px 20px rgba(26,21,18,.3)}
-button{transition:transform .15s,box-shadow .15s}
-.card{transition:transform .18s,box-shadow .18s}
-.card:hover{transform:translateY(-4px);
- box-shadow:0 16px 36px rgba(30,27,22,.18)}
-.card .foto{position:relative}
-.card .foto::after{content:"";position:absolute;inset:0;
- background:linear-gradient(180deg,transparent 55%,rgba(26,21,18,.28))}
-.btnMas{z-index:2;box-shadow:0 6px 16px rgba(26,21,18,.3)}
-.vidrio{box-shadow:0 10px 36px rgba(30,27,22,.13),inset 0 1px 0 rgba(255,255,255,.8)}
+@media print{body{background:#fff!important}body::before,body::after{display:none!important}body>*{display:none!important}#areaImpresion{display:block!important;width:72mm;margin:0 auto;font-family:Georgia,serif;color:#000}@page{margin:8mm}}
 </style></head><body>
 
 <div class="pantalla" id="pLogin"><div class="centro vidrio" style="padding:26px;margin-top:8vh;max-width:520px">
@@ -238,18 +157,14 @@ button{transition:transform .15s,box-shadow .15s}
 <button onclick="abrirCorte()">📊 Reportes</button>
 <button onclick="salirCajero()">⚙️ Cambiar cajero</button>
 </div>
-<div class="perfil">
-<div class="avatar" id="perfilAvatar">?</div>
-<div><b id="perfilNombre">Cajero</b><br>
-<small><span class="puntoVerde"></span> En línea · Sucursal Centro</small></div>
-</div>
+<div class="perfil"><div class="avatar" id="perfilAvatar">?</div>
+<div><b id="perfilNombre">Cajero</b><br><small><span class="puntoVerde"></span> En línea · Sucursal Centro</small></div></div>
 </nav>
 
 <main>
 <div class="topbar vidrio">
 <div><h1>Punto de venta</h1><small id="fechaHora"></small></div>
-<div class="buscador vidrio"><span>🔍</span>
-<input id="buscador" placeholder="Buscar producto..." oninput="pintarMenu()"></div>
+<div class="buscador vidrio"><span>🔍</span><input id="buscador" placeholder="Buscar producto..." oninput="pintarMenu()"></div>
 <button class="iconoBtn" onclick="mostrarToast('🔔 Sin notificaciones')">🔔</button>
 <button class="iconoBtn" onclick="pintarMenu();mostrarToast('↻ Menú actualizado')">▦</button>
 <select id="selectorMesa" onchange="seleccionarMesa(this.value)"></select>
@@ -262,8 +177,7 @@ button{transition:transform .15s,box-shadow .15s}
 <div class="row"><h2 style="margin:0">Tu orden</h2><small id="ordenMeta"></small></div>
 <div class="toggle">
 <button id="tgLlevar" class="activo" onclick="setTipoOrden('llevar')">Para llevar</button>
-<button id="tgMesa" onclick="setTipoOrden('mesa')">En mesa</button>
-</div>
+<button id="tgMesa" onclick="setTipoOrden('mesa')">En mesa</button></div>
 <input id="cliente" placeholder="Cliente invitado">
 <input id="telefono" type="tel" inputmode="tel" placeholder="WhatsApp (opcional)">
 <div id="ticket"></div>
@@ -271,10 +185,8 @@ button{transition:transform .15s,box-shadow .15s}
 <div class="row" style="margin-top:10px"><span>Subtotal</span><span id="subtotalTxt">$0</span></div>
 <div class="row"><span>IVA incluido</span><span id="ivaTxt">$0</span></div>
 <div class="row"><span>Descuento %</span>
-<input id="descuento" type="number" inputmode="decimal" value="0" min="0" max="100"
- style="width:90px;margin:0;padding:8px" oninput="pintarTicket()"></div>
-<div class="row" style="margin-top:6px"><span><b>Total</b></span>
-<span class="total" id="totalTxt">$0 <small>MXN</small></span></div>
+<input id="descuento" type="number" inputmode="decimal" value="0" min="0" max="100" style="width:90px;margin:0;padding:8px" oninput="pintarTicket()"></div>
+<div class="row" style="margin-top:6px"><span><b>Total</b></span><span class="total" id="totalTxt">$0 <small>MXN</small></span></div>
 <div class="pagos">
 <button data-pago="Efectivo" class="activo" onclick="elegirPago(this)">💵<br>Efectivo</button>
 <button data-pago="Tarjeta" onclick="elegirPago(this)">💳<br>Tarjeta</button>
@@ -290,8 +202,11 @@ button{transition:transform .15s,box-shadow .15s}
 <div style="display:flex;gap:8px;margin-top:auto">
 <button id="guardar" onclick="guardarOrden()">Guardar</button>
 <button id="cobrar" onclick="cobrar()">Cobrar $0</button></div>
-<div class="row" style="margin-top:12px">
-<button class="btnSuave" style="flex:1" onclick="imprimirTicket()">🖨️ Imprimir ticket</button>
+<div style="display:flex;gap:8px;margin-top:12px">
+<button class="btnSuave" style="flex:1" onclick="imprimirComanda('cocina')">🍳 Cocina</button>
+<button class="btnSuave" style="flex:1" onclick="imprimirComanda('barra')">☕ Barra</button>
+<button class="btnSuave" style="flex:1" onclick="imprimirTicket()">🧾 Ticket</button></div>
+<div class="row" style="margin-top:8px">
 <button class="btnSuave" style="flex:1" onclick="seleccionarMesa(mesaActiva?mesaActiva.nombre:'Para llevar')">＋ Nueva orden</button></div>
 </aside>
 </div></div>
@@ -346,21 +261,52 @@ const SUPABASE_URL="PEGA_AQUI_LA_URL";
 const SUPABASE_KEY="PEGA_AQUI_LA_ANON_KEY";
 const DEMO=SUPABASE_URL.startsWith("PEGA");
 const sb=DEMO?null:window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-
-const TAM=[{ml:355,extra:0},{ml:473,extra:15}];
+const opAvena=[{nombre:"Leche de avena",precio:15}];
+const opNotas=[{nombre:"Con todo",precio:0},{nombre:"Sin crema",precio:0},{nombre:"Sin cebolla",precio:0},{nombre:"Sin queso",precio:0},{nombre:"Sin salsa",precio:0}];
+const opGrano=(e,x)=>[{nombre:"Grano de especialidad",precio:e},{nombre:"Grano exótico",precio:x}];
 const productosDefault=[
-{id:"latte",nombre:"Latte",desc:"Espresso, leche vaporizada y espuma suave.",precio:68,tipo:"latte",categoria:"Café",activo:true,tamanos:TAM},
-{id:"capuchino",nombre:"Capuchino",desc:"Espresso, leche y espuma cremosa.",precio:68,tipo:"latte",categoria:"Café",activo:true,tamanos:TAM},
-{id:"americano",nombre:"Americano",desc:"Espresso con agua caliente, limpio y balanceado.",precio:58,tipo:"ninguno",categoria:"Café",activo:true,tamanos:TAM},
-{id:"espresso",nombre:"Espresso",desc:"Doble, intenso y con crema dorada.",precio:45,tipo:"ninguno",categoria:"Café",activo:true},
-{id:"v60",nombre:"V60",desc:"Filtrado en cono, notas claras y dulces.",precio:85,tipo:"metodo",categoria:"Métodos",activo:true},
-{id:"chemex",nombre:"Chemex",desc:"Taza limpia, suave y muy aromática.",precio:95,tipo:"metodo",categoria:"Métodos",activo:true},
-{id:"iced",nombre:"Iced Latte",desc:"Espresso sobre leche fría y hielo.",precio:78,tipo:"ninguno",categoria:"Fríos",activo:true,tamanos:TAM},
-{id:"coldbrew",nombre:"Cold Brew",desc:"Infusión en frío, dulce y sin amargor.",precio:85,tipo:"ninguno",categoria:"Fríos",activo:true,tamanos:TAM},
-{id:"matcha",nombre:"Matcha Latte",desc:"Matcha ceremonial con leche cremosa.",precio:82,tipo:"ninguno",categoria:"Sin café",activo:true,tamanos:TAM},
-{id:"chocolate",nombre:"Chocolate",desc:"Cacao mexicano con leche vaporizada.",precio:72,tipo:"ninguno",categoria:"Sin café",activo:true,tamanos:TAM},
-{id:"pan",nombre:"Pan del día",desc:"Recién horneado en casa.",precio:42,tipo:"ninguno",categoria:"Panadería",activo:true}];
-let productos=JSON.parse(localStorage.getItem("perp_productos2")||"null")||JSON.parse(JSON.stringify(productosDefault));
+{id:"sandwich",nombre:"Sándwich",precio:59,tipo:"ninguno",categoria:"Entre Panes",activo:true},
+{id:"sandwich-esp",nombre:"Sándwich Especial",precio:79,tipo:"ninguno",categoria:"Entre Panes",activo:true},
+{id:"bagel",nombre:"Bagel",precio:79,tipo:"ninguno",categoria:"Entre Panes",activo:true},
+{id:"croissant",nombre:"Croissant",precio:69,tipo:"ninguno",categoria:"Entre Panes",activo:true,opciones:[{nombre:"De pollo",precio:40}]},
+{id:"croissant-des",nombre:"Croissant Desayuno",precio:79,tipo:"ninguno",categoria:"Entre Panes",activo:true},
+{id:"chilaquiles",nombre:"Chilaquiles",precio:89,tipo:"ninguno",categoria:"Chilaquiles & Huevito",activo:true,opciones:[{nombre:"Rojos",precio:0},{nombre:"Verdes",precio:0},{nombre:"Divorciados",precio:10},{nombre:"Con huevo",precio:20},{nombre:"Con pollo",precio:40},...opNotas]},
+{id:"huevos-div",nombre:"Huevos divorciados",precio:99,tipo:"ninguno",categoria:"Chilaquiles & Huevito",activo:true,opciones:opNotas},
+{id:"huevos-gusto",nombre:"Huevos al gusto",precio:69,tipo:"ninguno",categoria:"Chilaquiles & Huevito",activo:true,opciones:[{nombre:"Jamón",precio:10},{nombre:"Tocino",precio:25},{nombre:"Espinacas",precio:20},{nombre:"Huevo extra",precio:20},...opNotas]},
+{id:"espresso",nombre:"Espresso 30ml",precio:36,tipo:"ninguno",categoria:"Bebidas calientes",activo:true},
+{id:"americano",nombre:"Espresso americano",precio:52,tipo:"ninguno",categoria:"Bebidas calientes",activo:true},
+{id:"capuccino",nombre:"Capuccino",precio:62,tipo:"ninguno",categoria:"Bebidas calientes",activo:true,opciones:opAvena},
+{id:"latte",nombre:"Latte",precio:65,tipo:"ninguno",categoria:"Bebidas calientes",activo:true,opciones:opAvena},
+{id:"chai",nombre:"Chai latte",precio:60,tipo:"ninguno",categoria:"Bebidas calientes",activo:true,opciones:opAvena},
+{id:"chocolate",nombre:"Chocolate caliente",precio:46,tipo:"ninguno",categoria:"Bebidas calientes",activo:true,opciones:opAvena},
+{id:"te",nombre:"Té herbal e infusiones",precio:36,tipo:"ninguno",categoria:"Bebidas calientes",activo:true},
+{id:"tisana",nombre:"Tisana",precio:55,tipo:"ninguno",categoria:"Bebidas calientes",activo:true},
+{id:"iced-latte",nombre:"Iced latte",precio:65,tipo:"ninguno",categoria:"Bebidas frías",activo:true,opciones:opAvena},
+{id:"iced-moka",nombre:"Iced moka latte",precio:72,tipo:"ninguno",categoria:"Bebidas frías",activo:true,opciones:opAvena},
+{id:"iced-caramelo",nombre:"Iced latte caramelo",precio:72,tipo:"ninguno",categoria:"Bebidas frías",activo:true,opciones:opAvena},
+{id:"iced-chai",nombre:"Iced chai latte",precio:67,tipo:"ninguno",categoria:"Bebidas frías",activo:true,opciones:opAvena},
+{id:"tisana-helada",nombre:"Tisana helada",precio:67,tipo:"ninguno",categoria:"Bebidas frías",activo:true},
+{id:"te-helado",nombre:"Té helado",precio:42,tipo:"ninguno",categoria:"Bebidas frías",activo:true},
+{id:"frappe-clasico",nombre:"Frappé clásico",precio:80,tipo:"ninguno",categoria:"Bebidas frías",activo:true},
+{id:"frappe-moka",nombre:"Frappé moka",precio:80,tipo:"ninguno",categoria:"Bebidas frías",activo:true},
+{id:"frappe-caramelo",nombre:"Frappé caramelo",precio:80,tipo:"ninguno",categoria:"Bebidas frías",activo:true},
+{id:"frappe-oreo",nombre:"Frappé Oreo",precio:80,tipo:"ninguno",categoria:"Bebidas frías",activo:true},
+{id:"frappe-perpetuo",nombre:"Frappé Perpetuo",precio:90,tipo:"ninguno",categoria:"Bebidas frías",activo:true},
+{id:"frappe-chai",nombre:"Frappé chai",precio:82,tipo:"ninguno",categoria:"Bebidas frías",activo:true},
+{id:"tisana-frappe",nombre:"Tisana frappé",precio:70,tipo:"ninguno",categoria:"Bebidas frías",activo:true},
+{id:"frappe-griego",nombre:"Frappé Griego",precio:70,tipo:"ninguno",categoria:"Bebidas frías",activo:true},
+{id:"fruta",nombre:"Fruta & cereales",precio:67,tipo:"ninguno",categoria:"Clásicos ligeros",activo:true},
+{id:"flan",nombre:"Flan Napolitano",precio:60,tipo:"ninguno",categoria:"Clásicos ligeros",activo:true},
+{id:"brownie",nombre:"Brownie",precio:40,tipo:"ninguno",categoria:"Clásicos ligeros",activo:true},
+{id:"pan",nombre:"Pieza de pan",precio:25,tipo:"ninguno",categoria:"Clásicos ligeros",activo:true},
+{id:"galleta",nombre:"Galleta de chispas",precio:18,tipo:"ninguno",categoria:"Clásicos ligeros",activo:true},
+{id:"prensa",nombre:"Prensa Francesa 600ml",precio:100,tipo:"ninguno",categoria:"Café Artesanal",activo:true,opciones:opGrano(40,55)},
+{id:"aeropress",nombre:"AeroPress 270ml",precio:80,tipo:"ninguno",categoria:"Café Artesanal",activo:true,opciones:opGrano(40,55)},
+{id:"v60",nombre:"V60 300ml",precio:80,tipo:"ninguno",categoria:"Café Artesanal",activo:true,opciones:opGrano(40,55)},
+{id:"totem",nombre:"Tótem 300ml",precio:85,tipo:"ninguno",categoria:"Café Artesanal",activo:true,opciones:opGrano(40,60)},
+{id:"cold-brew",nombre:"Cold Brew 470ml",precio:60,tipo:"ninguno",categoria:"Café Artesanal",activo:true},
+{id:"cold-brew-latte",nombre:"Cold Brew Latte 470ml",precio:70,tipo:"ninguno",categoria:"Café Artesanal",activo:true,opciones:opAvena}];
+let productos=JSON.parse(localStorage.getItem("perp_productos3")||"null")||JSON.parse(JSON.stringify(productosDefault));
 let cajerosDemo=JSON.parse(localStorage.getItem("perp_cajeros")||"null")||[
  {id:"demo-admin",nombre:"Admin",pin:"1234",rol:"admin",color:"#24425C",activo:true},
  {id:"demo-cajero",nombre:"Cajero",pin:"1111",rol:"cajero",color:"#A9714B",activo:true}];
@@ -371,34 +317,33 @@ let cajeroActual=null,cajeroElegido=null,pinActual="",pinCallback=null;
 let mesasAbiertas=[],mesaActiva=null,orden=[],categoria="Todo",seleccionado=null,pago="Efectivo";
 let ultimaVenta=null,editandoProd=0,editandoCajero=null,listaCajerosCache=[];
 let tamanoSel={},tipoOrden="llevar";
-
 function esc(s){return String(s??"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
 let toastTimer;
-function mostrarToast(m){toast.textContent=m;toast.classList.add("ver");clearTimeout(toastTimer);
- toastTimer=setTimeout(()=>toast.classList.remove("ver"),1800)}
-function mostrar(id){document.querySelectorAll(".pantalla").forEach(p=>p.classList.remove("activa"));
- pPos.style.display="none";if(id)document.getElementById(id).classList.add("activa")}
+function mostrarToast(m){toast.textContent=m;toast.classList.add("ver");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("ver"),1800)}
+function mostrar(id){document.querySelectorAll(".pantalla").forEach(p=>p.classList.remove("activa"));pPos.style.display="none";if(id)document.getElementById(id).classList.add("activa")}
 function iconoProducto(p){
  let n=p.nombre.toLowerCase();
- if(n.includes("pan")||n.includes("croissant"))return "🥐";
- if(n.includes("cold")||n.includes("iced"))return "🧊";
- if(n.includes("matcha"))return "🍵";
+ if(n.includes("chilaquiles"))return "🍳";
+ if(n.includes("huevo"))return "🥚";
+ if(n.includes("sándwich")||n.includes("bagel"))return "🥪";
+ if(n.includes("croissant")||n.includes("pan"))return "🥐";
+ if(n.includes("flan")||n.includes("brownie")||n.includes("galleta"))return "🍰";
+ if(n.includes("fruta"))return "🍓";
+ if(n.includes("frappé"))return "🥤";
+ if(n.includes("cold")||n.includes("iced")||n.includes("helad"))return "🧊";
+ if(n.includes("chai")||n.includes("té")||n.includes("tisana"))return "🍵";
  if(n.includes("chocolate"))return "🍫";
- if(p.categoria=="Métodos")return "🫖";
- if(p.categoria=="Panadería")return "🥐";
- if(p.categoria=="Fríos")return "🥤";
+ if(p.categoria=="Café Artesanal")return "🫖";
  return "☕";
 }
 function iconoCategoria(c){
- return {"Todo":"🌿","Café":"☕","Métodos":"🫖","Fríos":"🧊","Sin café":"🍵","Panadería":"🥐"}[c]||"•";
+ return {"Todo":"🌿","Entre Panes":"🥐","Chilaquiles & Huevito":"🍳","Bebidas calientes":"☕","Bebidas frías":"🧊","Clásicos ligeros":"🍰","Café Artesanal":"🫖"}[c]||"•";
 }
 function pintarReloj(){
  let d=new Date();
- fechaHora.textContent=d.toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long"})+
-  " · "+d.toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"});
+ fechaHora.textContent=d.toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long"})+" · "+d.toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"});
 }
 setInterval(pintarReloj,10000);
-
 async function arrancar(){
  pintarReloj();pintarLogo();
  if(DEMO){notaDemo.textContent="Modo demo: Admin PIN 1234 · Cajero PIN 1111";cargarCajeros();return}
@@ -415,15 +360,13 @@ async function cargarMenuReal(){
  if(data&&data.productos&&data.productos.length)productos=data.productos;
 }
 async function guardarMenu(){
- try{localStorage.setItem("perp_productos2",JSON.stringify(productos))}
+ try{localStorage.setItem("perp_productos3",JSON.stringify(productos))}
  catch(e){mostrarToast("⚠️ Fotos muy pesadas pa' guardar local")}
  if(!DEMO)await sb.from("menu").update({productos,actualizado:new Date().toISOString()}).eq("id",1);
 }
-
 async function cargarCajeros(){
  if(DEMO)listaCajerosCache=cajerosDemo.filter(c=>c.activo);
- else{let {data,error}=await sb.rpc("listar_cajeros");
-  if(error)return mostrarToast("⚠️ "+error.message);listaCajerosCache=data}
+ else{let {data,error}=await sb.rpc("listar_cajeros");if(error)return mostrarToast("⚠️ "+error.message);listaCajerosCache=data}
  gridCajeros.innerHTML=listaCajerosCache.map(c=>`
   <div class="cajeroCard vidrio" onclick="elegirCajero('${c.id}')">
    <div class="avatar" style="background:${c.color}">${esc(c.nombre[0]||"?")}</div>
@@ -437,20 +380,17 @@ function elegirCajero(id){
  pintarPin();mostrar("pPin");
 }
 function pintarPin(){pinPuntos.textContent="●".repeat(pinActual.length)}
-teclado.innerHTML=[1,2,3,4,5,6,7,8,9,"C",0,"⌫"].map(n=>
- `<button onclick="teclaPin('${n}')">${n}</button>`).join("");
+teclado.innerHTML=[1,2,3,4,5,6,7,8,9,"C",0,"⌫"].map(n=>`<button onclick="teclaPin('${n}')">${n}</button>`).join("");
 async function teclaPin(n){
  if(n=="C")pinActual="";else if(n=="⌫")pinActual=pinActual.slice(0,-1);
  else if(pinActual.length<4)pinActual+=n;
- pintarPin();
- if(pinActual.length==4)setTimeout(validarPin,150);
+ pintarPin();if(pinActual.length==4)setTimeout(validarPin,150);
 }
 async function validarPin(){
  if(pinCallback){let cb=pinCallback;pinCallback=null;cb(pinActual);return}
  let ok=null;
  if(DEMO){let c=cajerosDemo.find(x=>x.id==cajeroElegido.id&&x.activo&&x.pin==pinActual);ok=c||null}
- else{let {data}=await sb.rpc("verificar_cajero",{cajero_id:cajeroElegido.id,pin:pinActual});
-  ok=data&&data[0]?data[0]:null}
+ else{let {data}=await sb.rpc("verificar_cajero",{cajero_id:cajeroElegido.id,pin:pinActual});ok=data&&data[0]?data[0]:null}
  if(!ok){mostrarToast("❌ PIN incorrecto");pinActual="";pintarPin();return}
  cajeroActual=ok;mostrarToast("👋 Hola, "+ok.nombre);
  perfilNombre.textContent=ok.nombre;
@@ -466,7 +406,6 @@ function pedirPinAdmin(){
  });
 }
 function salirCajero(){cajeroActual=null;cargarCajeros()}
-
 async function abrirMesas(){
  quienMesas.textContent="Cajero: "+cajeroActual.nombre;
  btnCajeros.style.display=cajeroActual.rol=="admin"?"":"none";
@@ -495,31 +434,25 @@ function setTipoOrden(t){
  tipoOrden=t;
  tgLlevar.classList.toggle("activo",t=="llevar");
  tgMesa.classList.toggle("activo",t=="mesa");
- if(t=="mesa"&&mesaActiva&&mesaActiva.nombre=="Para llevar")
-  mostrarToast("🪑 Elige la mesa arriba a la derecha");
+ if(t=="mesa"&&mesaActiva&&mesaActiva.nombre=="Para llevar")mostrarToast("🪑 Elige la mesa arriba a la derecha");
 }
 function seleccionarMesa(nombre){
  let o=nombre=="Para llevar"?null:mesasAbiertas.find(x=>x.cliente==nombre);
  mesaActiva={nombre,id:o?o.id:null,created_at:o?o.created_at:new Date().toISOString()};
  orden=o?JSON.parse(JSON.stringify(o.items)):[];
- cliente.value="";telefono.value="";recibido.value="";buscador.value="";
- nota.value="";descuento.value=0;
- selectorMesa.innerHTML=`<option value="Para llevar">🪑 Para llevar</option>`+
-  nombresMesas.map(n=>`<option value="${esc(n)}">🪑 ${esc(n)}</option>`).join("");
+ cliente.value="";telefono.value="";recibido.value="";buscador.value="";nota.value="";descuento.value=0;
+ selectorMesa.innerHTML=`<option value="Para llevar">🪑 Para llevar</option>`+nombresMesas.map(n=>`<option value="${esc(n)}">🪑 ${esc(n)}</option>`).join("");
  selectorMesa.value=nombre;
- ordenMeta.textContent=(nombre=="Para llevar"?"Para llevar":nombre)+" · "+
-  new Date().toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"});
+ ordenMeta.textContent=(nombre=="Para llevar"?"Para llevar":nombre)+" · "+new Date().toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"});
  btnDejar.style.display=nombre=="Para llevar"?"none":"";
  setTipoOrden(nombre=="Para llevar"?"llevar":"mesa");
- pintarReloj();
- mostrar(null);pPos.style.display="block";
+ pintarReloj();mostrar(null);pPos.style.display="block";
  pintarCategorias();pintarMenu();pintarTicket();
 }
 async function guardarMesa(){
  if(!mesaActiva||mesaActiva.nombre=="Para llevar")return;
  if(DEMO){
-  if(orden.length)mesasDemo[mesaActiva.nombre]={id:mesaActiva.nombre,cliente:mesaActiva.nombre,
-   items:orden,total:totalFinal(),cajero:cajeroActual.nombre,created_at:mesaActiva.created_at};
+  if(orden.length)mesasDemo[mesaActiva.nombre]={id:mesaActiva.nombre,cliente:mesaActiva.nombre,items:orden,total:totalFinal(),cajero:cajeroActual.nombre,created_at:mesaActiva.created_at};
   else delete mesasDemo[mesaActiva.nombre];
   localStorage.setItem("perp_abiertas",JSON.stringify(mesasDemo));return;
  }
@@ -528,32 +461,25 @@ async function guardarMesa(){
  }else if(mesaActiva.id){
   await sb.from("ordenes").update({items:orden,total:totalFinal()}).eq("id",mesaActiva.id);
  }else{
-  let {data,error}=await sb.from("ordenes").insert({cliente:mesaActiva.nombre,items:orden,
-   total:totalFinal(),pago:"Efectivo",origen:"mesa",estado:"mesa",pagada:false,
-   cajero:cajeroActual.nombre,cajero_id:cajeroActual.id}).select().single();
+  let {data,error}=await sb.from("ordenes").insert({cliente:mesaActiva.nombre,items:orden,total:totalFinal(),pago:"Efectivo",origen:"mesa",estado:"mesa",pagada:false,cajero:cajeroActual.nombre,cajero_id:cajeroActual.id}).select().single();
   if(!error&&data)mesaActiva.id=data.id;
  }
 }
 async function guardarOrden(){
  if(!orden.length)return mostrarToast("La orden está vacía");
- if(mesaActiva.nombre=="Para llevar"){
-  mostrarToast("💾 Guardada. Elige una mesa arriba pa' dejarla abierta");return;
- }
+ if(mesaActiva.nombre=="Para llevar"){mostrarToast("💾 Guardada. Elige una mesa arriba pa' dejarla abierta");return}
  await guardarMesa();mostrarToast("💾 Orden guardada en "+mesaActiva.nombre);
 }
 async function volverMesas(){await guardarMesa();mesaActiva=null;orden=[];abrirMesas()}
 async function cancelarMesa(){
- if(mesaActiva.nombre!="Para llevar"&&cajeroActual.rol!="admin")
-  return mostrarToast("🔒 Cancelar mesa es solo admin");
+ if(mesaActiva.nombre!="Para llevar"&&cajeroActual.rol!="admin")return mostrarToast("🔒 Cancelar mesa es solo admin");
  if(!confirm("¿Cancelar la cuenta de "+mesaActiva.nombre+"?"))return;
  orden=[];await guardarMesa();mostrarToast("🗑️ Cancelada");volverMesas();
 }
-
 function pintarCategorias(){
  let cats=["Todo",...new Set(productos.filter(p=>p.activo!==false).map(p=>p.categoria).filter(Boolean))];
  if(!cats.includes(categoria))categoria="Todo";
- categorias.innerHTML=cats.map(c=>
-  `<button class="${c==categoria?"activo":""}" onclick="categoria='${esc(c)}';pintarCategorias();pintarMenu()">${iconoCategoria(c)} ${esc(c)}</button>`).join("");
+ categorias.innerHTML=cats.map(c=>`<button class="${c==categoria?"activo":""}" onclick="categoria='${esc(c)}';pintarCategorias();pintarMenu()">${iconoCategoria(c)} ${esc(c)}</button>`).join("");
 }
 function precioConTamano(p,i){
  let t=p.tamanos&&p.tamanos[tamanoSel[i]||0];
@@ -570,38 +496,29 @@ function pintarMenu(){
    <button class="btnMas" onclick="event.stopPropagation();elegir(${i})">+</button>
    <div class="info"><b>${esc(p.nombre)}</b>
    <div class="desc">${esc(p.desc||"")}</div>
-   ${p.tamanos?`<div class="tamanos">${p.tamanos.map((t,j)=>
-     `<button class="${(tamanoSel[i]||0)==j?"activo":""}"
-       onclick="event.stopPropagation();tamanoSel[${i}]=${j};pintarMenu()">${t.ml} ml</button>`).join("")}</div>`:""}
+   ${p.tamanos?`<div class="tamanos">${p.tamanos.map((t,j)=>`<button class="${(tamanoSel[i]||0)==j?"activo":""}" onclick="event.stopPropagation();tamanoSel[${i}]=${j};pintarMenu()">${t.ml} ml</button>`).join("")}</div>`:""}
    <span class="precio">$${precioConTamano(p,i)} <small>MXN</small></span></div></div>`;
  }).join("")||"<p><small>Sin productos con ese nombre</small></p>";
 }
 function elegir(i){
  seleccionado=i;let p=productos[i];
- if(p.tipo!="metodo"&&p.tipo!="latte"){confirmarAgregar();return}
+ if(!p.opciones||!p.opciones.length){confirmarAgregar();return}
  tituloOpciones.textContent="Opciones para tu "+p.nombre;
- listaOpciones.innerHTML=
-  (p.tipo=="metodo"?`<label class="opcion"><input type="checkbox" id="opFlash"><span><b>Flash Brew</b></span><span class="extra">+$10</span></label>`:"")+
-  `<label class="opcion"><input type="checkbox" id="opExotico"><span><b>Grano exótico</b></span><span class="extra">+$20</span></label>`+
-  `<label class="opcion"><input type="checkbox" id="opSinAzucar"><span><b>Sin azúcar</b></span><span class="extra">$0</span></label>`;
+ listaOpciones.innerHTML=p.opciones.map((o,j)=>
+  `<label class="opcion"><input type="checkbox" class="opCheck" data-j="${j}">
+   <span><b>${esc(o.nombre)}</b></span>
+   <span class="extra">${o.precio?"+$"+o.precio:"$0"}</span></label>`).join("");
  modalOpciones.style.display="block";
 }
 function confirmarAgregar(){
  let p=productos[seleccionado],opciones=[];
- let f=document.getElementById("opFlash"),e=document.getElementById("opExotico"),
-     s=document.getElementById("opSinAzucar");
- if(f&&f.checked)opciones.push({nombre:"Flash Brew",precio:10});
- if(e&&e.checked)opciones.push({nombre:"Grano exótico",precio:20});
- if(s&&s.checked)opciones.push({nombre:"Sin azúcar",precio:0});
-  let t=p.tamanos&&p.tamanos[tamanoSel[seleccionado]||0];
+ document.querySelectorAll(".opCheck:checked").forEach(c=>opciones.push(p.opciones[c.dataset.j]));
+ let t=p.tamanos&&p.tamanos[tamanoSel[seleccionado]||0];
  let nombreItem=p.nombre+(t?" "+t.ml+" ml":"");
  let claveOp=opciones.map(o=>o.nombre).sort().join("|");
- let existente=orden.find(x=>x.nombre==nombreItem&&
-  x.base==precioConTamano(p,seleccionado)&&
-  x.opciones.map(o=>o.nombre).sort().join("|")==claveOp);
+ let existente=orden.find(x=>x.nombre==nombreItem&&x.base==precioConTamano(p,seleccionado)&&x.opciones.map(o=>o.nombre).sort().join("|")==claveOp);
  if(existente)existente.cantidad++;
- else orden.push({nombre:nombreItem,base:precioConTamano(p,seleccionado),
-  opciones,cantidad:1,tipo:p.tipo,icono:iconoProducto(p)});
+ else orden.push({nombre:nombreItem,base:precioConTamano(p,seleccionado),opciones,cantidad:1,tipo:p.tipo,categoria:p.categoria,icono:iconoProducto(p)});
  modalOpciones.style.display="none";pintarTicket();
  mostrarToast("✓ "+p.nombre+" · Total $"+totalFinal());
 }
@@ -635,16 +552,11 @@ function elegirPago(b){pago=b.dataset.pago;
  document.querySelectorAll("aside .pagos button").forEach(x=>x.classList.toggle("activo",x==b));
  zonaEfectivo.style.display=pago=="Efectivo"?"block":"none"}
 function pintarCambio(){cambioTxt.textContent="$"+Math.max(0,Number(recibido.value||0)-totalFinal())}
-
 async function registrarVenta(items,tot,metodo,cambio){
- let v={fecha:new Date().toISOString(),cliente:mesaActiva.nombre,items,total:tot,
-  pago:metodo,cambio,cajero:cajeroActual.nombre,nota:nota.value,
-  descuento:Number(descuento.value||0),tipoOrden};
+ let v={fecha:new Date().toISOString(),cliente:mesaActiva.nombre,items,total:tot,pago:metodo,cambio,cajero:cajeroActual.nombre,nota:nota.value,descuento:Number(descuento.value||0),tipoOrden};
  if(DEMO){ventasDemo.push(v);localStorage.setItem("perp_ventas",JSON.stringify(ventasDemo))}
  else{
-  let datos={cliente:mesaActiva.nombre,telefono:telefono.value,items,total:tot,pago:metodo,
-   origen:mesaActiva.nombre=="Para llevar"?"local":"mesa",estado:"entregada",pagada:true,cambio,
-   cajero:cajeroActual.nombre,cajero_id:cajeroActual.id,cobrado_en:new Date().toISOString()};
+  let datos={cliente:mesaActiva.nombre,telefono:telefono.value,items,total:tot,pago:metodo,origen:mesaActiva.nombre=="Para llevar"?"local":"mesa",estado:"entregada",pagada:true,cambio,cajero:cajeroActual.nombre,cajero_id:cajeroActual.id,cobrado_en:new Date().toISOString()};
   if(mesaActiva.id&&items===orden)await sb.from("ordenes").update(datos).eq("id",mesaActiva.id);
   else await sb.from("ordenes").insert(datos);
  }
@@ -652,8 +564,7 @@ async function registrarVenta(items,tot,metodo,cambio){
 }
 async function cobrar(){
  if(!orden.length)return alert("Orden vacía");
- if(pago=="Efectivo"&&Number(recibido.value||0)<totalFinal())
-  return alert("Falta dinero, total $"+totalFinal());
+ if(pago=="Efectivo"&&Number(recibido.value||0)<totalFinal())return alert("Falta dinero, total $"+totalFinal());
  let cambio=pago=="Efectivo"?Number(recibido.value)-totalFinal():0;
  ultimaVenta=await registrarVenta(orden,totalFinal(),pago,cambio);
  if(DEMO){delete mesasDemo[mesaActiva.nombre];localStorage.setItem("perp_abiertas",JSON.stringify(mesasDemo))}
@@ -662,33 +573,41 @@ async function cobrar(){
  modalTicket.style.display="block";
 }
 function textoTicket(v){
- return "🌿 PERPETUO CAFÉ\n"+new Date(v.fecha).toLocaleString()+
-  "\n"+v.cliente+" · Cajero: "+v.cajero+"\n"+
-  v.items.map(x=>x.cantidad+" x "+x.nombre+" $"+(precioUnitario(x)*x.cantidad)+
-   x.opciones.map(o=>"\n   + "+o.nombre+(o.precio?" $"+o.precio:"")).join("")).join("\n")+
-  (v.nota?"\nNota: "+v.nota:"")+
-  (v.descuento?"\nDescuento: "+v.descuento+"%":"")+
-  "\nTOTAL: $"+v.total+" MXN\nPago: "+v.pago+(v.cambio?"\nCambio: $"+v.cambio:"")+
-  "\n¡Gracias por su visita!";
+ return "🌿 PERPETUO CAFÉ\n"+new Date(v.fecha).toLocaleString()+"\n"+v.cliente+" · Cajero: "+v.cajero+"\n"+
+  v.items.map(x=>x.cantidad+" x "+x.nombre+" $"+(precioUnitario(x)*x.cantidad)+x.opciones.map(o=>"\n   + "+o.nombre+(o.precio?" $"+o.precio:"")).join("")).join("\n")+
+  (v.nota?"\nNota: "+v.nota:"")+(v.descuento?"\nDescuento: "+v.descuento+"%":"")+
+  "\nTOTAL: $"+v.total+" MXN\nPago: "+v.pago+(v.cambio?"\nCambio: $"+v.cambio:"")+"\n¡Gracias por su visita!";
+}
+const CATS_COCINA=["Entre Panes","Chilaquiles & Huevito","Clásicos ligeros"];
+function imprimirComanda(destino){
+ let items=orden.filter(x=>CATS_COCINA.includes(x.categoria)==(destino=="cocina"));
+ if(!items.length)return mostrarToast(destino=="cocina"?"🍳 Nada pa' cocina":"☕ Nada pa' barra");
+ areaImpresion.innerHTML=`<div style="text-align:center">
+  <h2>${destino=="cocina"?"🍳 COCINA":"☕ BARRA"}</h2>
+  <small>${esc(mesaActiva.nombre)} · ${new Date().toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"})} · Cajero: ${esc(cajeroActual.nombre)}</small></div>
+  <hr style="border:0;border-top:2px dashed #999;margin:14px 0">
+  ${items.map(x=>`<div style="font-size:20px;margin:12px 0"><b>${x.cantidad} x ${esc(x.nombre)}</b>${x.opciones.map(o=>`<div style="font-size:17px;margin-left:18px">• ${esc(o.nombre)}</div>`).join("")}</div>`).join("")}
+  ${nota.value?`<hr style="border:0;border-top:2px dashed #999;margin:14px 0"><div style="font-size:18px"><b>Nota:</b> ${esc(nota.value)}</div>`:""}`;
+ window.print();
 }
 function imprimirTicket(){
  let v=ultimaVenta;
  if(!v)return mostrarToast("Todavía no hay ticket que imprimir");
  let logo=localStorage.getItem("perp_logo");
-areaImpresion.innerHTML=`<div style="text-align:center">
-${logo?`<img src="${logo}" style="width:90px;height:90px;object-fit:contain">`:""}
-<h2>Perpetuo Café</h2>
-  <small>${new Date(v.fecha).toLocaleString()}<br>${esc(v.cliente)} · Cajero: ${esc(v.cajero)}</small></div>
-  <hr style="border:0;border-top:2px dashed #999;margin:14px 0">
-  ${v.items.map(x=>`<div style="display:flex;justify-content:space-between;margin:8px 0">
-   <span>${x.cantidad} x ${esc(x.nombre)}</span><b>$${precioUnitario(x)*x.cantidad}</b></div>`).join("")}
-  <hr style="border:0;border-top:2px dashed #999;margin:14px 0">
-  <div style="display:flex;justify-content:space-between;font-size:22px"><b>Total</b><b>$${v.total} MXN</b></div>
-  <div style="display:flex;justify-content:space-between"><span>Pago</span><span>${v.pago}</span></div>
-  <p style="text-align:center;margin-top:20px">¡Gracias por su visita! 🌿</p>`;
+ areaImpresion.innerHTML=`<div style="text-align:center">
+ ${logo?`<img src="${logo}" style="width:90px;height:90px;object-fit:contain">`:""}
+ <h2>Perpetuo Café</h2>
+ <small>${new Date(v.fecha).toLocaleString()}<br>${esc(v.cliente)} · Cajero: ${esc(v.cajero)}</small></div>
+ <hr style="border:0;border-top:2px dashed #999;margin:14px 0">
+ ${v.items.map(x=>`<div style="display:flex;justify-content:space-between;margin:8px 0"><span>${x.cantidad} x ${esc(x.nombre)}</span><b>$${precioUnitario(x)*x.cantidad}</b></div>${x.opciones.map(o=>`<div style="margin-left:18px">+ ${esc(o.nombre)}${o.precio?" $"+o.precio:""}</div>`).join("")}`).join("")}
+ ${v.nota?`<div style="margin-top:10px"><b>Nota:</b> ${esc(v.nota)}</div>`:""}
+ <hr style="border:0;border-top:2px dashed #999;margin:14px 0">
+ <div style="display:flex;justify-content:space-between;font-size:22px"><b>Total</b><b>$${v.total} MXN</b></div>
+ <div style="display:flex;justify-content:space-between"><span>Pago</span><span>${v.pago}</span></div>
+ ${v.cambio?`<div style="display:flex;justify-content:space-between"><span>Cambio</span><span>$${v.cambio}</span></div>`:""}
+ <p style="text-align:center;margin-top:20px">¡Gracias por su visita! 🌿</p>`;
  window.print();
 }
-
 let metodoDividir="Efectivo";
 function abrirDividir(){
  if(!orden.length)return mostrarToast("La cuenta está vacía");
@@ -698,10 +617,8 @@ function abrirDividir(){
  totalDividir.textContent="$0";recibidoDividir.value="";
  modalDividir.style.display="block";
 }
-function seleccionDividir(){let sel={};
- document.querySelectorAll(".chkDividir:checked").forEach(c=>sel[c.dataset.i]=(sel[c.dataset.i]||0)+1);return sel}
-function pintarTotalDividir(){let sel=seleccionDividir();
- totalDividir.textContent="$"+Object.entries(sel).reduce((s,[i,c])=>s+precioUnitario(orden[i])*c,0)}
+function seleccionDividir(){let sel={};document.querySelectorAll(".chkDividir:checked").forEach(c=>sel[c.dataset.i]=(sel[c.dataset.i]||0)+1);return sel}
+function pintarTotalDividir(){let sel=seleccionDividir();totalDividir.textContent="$"+Object.entries(sel).reduce((s,[i,c])=>s+precioUnitario(orden[i])*c,0)}
 function elegirMetodoDividir(b){metodoDividir=b.dataset.metodo;
  document.querySelectorAll("#pagosDividir button").forEach(x=>x.classList.toggle("activo",x==b));
  recibidoDividir.style.display=metodoDividir=="Efectivo"?"block":"none"}
@@ -710,29 +627,22 @@ async function confirmarDividir(){
  let items=Object.entries(sel).map(([i,c])=>({...orden[i],cantidad:c}));
  if(!items.length)return mostrarToast("Marca al menos un producto");
  let tot=items.reduce((s,x)=>s+precioUnitario(x)*x.cantidad,0);
- if(metodoDividir=="Efectivo"&&Number(recibidoDividir.value||0)<tot)
-  return mostrarToast("Falta dinero, total $"+tot);
+ if(metodoDividir=="Efectivo"&&Number(recibidoDividir.value||0)<tot)return mostrarToast("Falta dinero, total $"+tot);
  let cambio=metodoDividir=="Efectivo"?Number(recibidoDividir.value)-tot:0;
  ultimaVenta=await registrarVenta(items,tot,metodoDividir,cambio);
  Object.entries(sel).forEach(([i,c])=>orden[i].cantidad-=c);
  orden=orden.filter(x=>x.cantidad>0);
  modalDividir.style.display="none";
- if(!orden.length){mesaActiva.id=null;if(DEMO){delete mesasDemo[mesaActiva.nombre];
-  localStorage.setItem("perp_abiertas",JSON.stringify(mesasDemo))}}
- pintarTicket();
- ticketTxt.textContent=textoTicket(ultimaVenta);
- modalTicket.style.display="block";
+ if(!orden.length){mesaActiva.id=null;if(DEMO){delete mesasDemo[mesaActiva.nombre];localStorage.setItem("perp_abiertas",JSON.stringify(mesasDemo))}}
+ pintarTicket();ticketTxt.textContent=textoTicket(ultimaVenta);modalTicket.style.display="block";
 }
-
 async function abrirCorte(){
  if(cajeroActual.rol!="admin")return mostrarToast("🔒 El corte es solo admin");
  modalCorte.style.display="block";corteTxt.innerHTML="<p>Cargando...</p>";
  let v;
- if(DEMO){let hoy=new Date().toDateString();
-  v=ventasDemo.filter(x=>new Date(x.fecha).toDateString()==hoy)}
+ if(DEMO){let hoy=new Date().toDateString();v=ventasDemo.filter(x=>new Date(x.fecha).toDateString()==hoy)}
  else{let inicio=new Date();inicio.setHours(0,0,0,0);
-  let {data}=await sb.from("ordenes").select("*").eq("estado","entregada")
-   .gte("created_at",inicio.toISOString());
+  let {data}=await sb.from("ordenes").select("*").eq("estado","entregada").gte("created_at",inicio.toISOString());
   v=(data||[]).map(o=>({...o,fecha:o.cobrado_en||o.created_at}))}
  let suma=f=>v.filter(f).reduce((s,x)=>s+Number(x.total),0);
  let porCajero={};
@@ -745,19 +655,15 @@ async function abrirCorte(){
   <div class="row"><span>▦ QR / App</span><b>$${suma(x=>x.pago=="QR")}</b></div>
   <div class="row" style="font-size:22px;margin:10px 0"><span>Total</span><b>$${suma(()=>true)}</b></div>
   <h4>Por cajero</h4>
-  ${Object.entries(porCajero).map(([n,c])=>
-   `<div class="row" style="padding:7px 0;border-bottom:1px solid rgba(0,0,0,.1)">
-    <span>${esc(n)} <small>(${c.n} cobros)</small></span><b>$${c.t}</b></div>`).join("")||"<p>Sin ventas hoy</p>"}`;
+  ${Object.entries(porCajero).map(([n,c])=>`<div class="row" style="padding:7px 0;border-bottom:1px solid rgba(0,0,0,.1)"><span>${esc(n)} <small>(${c.n} cobros)</small></span><b>$${c.t}</b></div>`).join("")||"<p>Sin ventas hoy</p>"}`;
 }
-
 function abrirEditorProductos(){
  if(cajeroActual.rol!="admin")return mostrarToast("🔒 Solo el admin");
  modalProductos.style.display="block";pintarEditorProductos();
 }
 function pintarEditorProductos(){
  listaProductos.innerHTML=productos.map((p,i)=>`
-  <div class="listaItem ${i==editandoProd?"sel":""} ${p.activo===false?"oculto":""}"
-   onclick="editandoProd=${i};pintarEditorProductos()">
+  <div class="listaItem ${i==editandoProd?"sel":""} ${p.activo===false?"oculto":""}" onclick="editandoProd=${i};pintarEditorProductos()">
    <span>${iconoProducto(p)} <b>${esc(p.nombre)}</b><br><small>${esc(p.categoria)} · $${p.precio}${p.foto?" · 📸":""}</small></span>
    <span>${p.activo===false?"oculto":""}</span></div>`).join("");
  let p=productos[editandoProd];if(!p){formProducto.innerHTML="";return}
@@ -766,21 +672,14 @@ function pintarEditorProductos(){
   <label>Descripción</label><input value="${esc(p.desc||"")}" oninput="campoProd('desc',this.value)">
   <label>Foto</label>
   ${p.foto?`<img class="fotoPreview" src="${esc(p.foto)}">`:""}
-  <input placeholder="Pega una URL de foto, o sube abajo" value="${p.foto&&p.foto.startsWith("http")?esc(p.foto):""}"
-   oninput="campoProd('foto',this.value)">
+  <input placeholder="Pega una URL de foto, o sube abajo" value="${p.foto&&p.foto.startsWith("http")?esc(p.foto):""}" oninput="campoProd('foto',this.value)">
   <input type="file" accept="image/*" onchange="subirFoto(this)">
   ${p.foto?`<button class="btnSuave" onclick="campoProd('foto','');pintarEditorProductos()">Quitar foto</button>`:""}
   <label>Precio $</label><input type="number" value="${p.precio}" oninput="campoProd('precio',Number(this.value)||0)">
   <label>Categoría</label><input value="${esc(p.categoria)}" oninput="campoProd('categoria',this.value)">
-  <label>Opciones</label><select onchange="campoProd('tipo',this.value)">
-   <option value="ninguno" ${p.tipo=="ninguno"?"selected":""}>Sin opciones</option>
-   <option value="metodo" ${p.tipo=="metodo"?"selected":""}>Método (Flash + exótico)</option>
-   <option value="latte" ${p.tipo=="latte"?"selected":""}>Solo grano exótico</option></select>
-  <label class="opcion"><input type="checkbox" ${p.tamanos?"checked":""}
-   onchange="campoProd('tamanos',this.checked?[{ml:355,extra:0},{ml:473,extra:15}]:null)">
+  <label class="opcion"><input type="checkbox" ${p.tamanos?"checked":""} onchange="campoProd('tamanos',this.checked?[{ml:355,extra:0},{ml:473,extra:15}]:null)">
    <span><b>Tamaños 355 / 473 ml</b><br><small>El grande suma $15</small></span></label>
-  <label class="opcion"><input type="checkbox" ${p.activo!==false?"checked":""}
-   onchange="campoProd('activo',this.checked)"><span><b>Visible en el menú</b></span></label>
+  <label class="opcion"><input type="checkbox" ${p.activo!==false?"checked":""} onchange="campoProd('activo',this.checked)"><span><b>Visible en el menú</b></span></label>
   <div style="display:flex;gap:8px;flex-wrap:wrap">
    <button onclick="guardarMenu();mostrarToast('✅ Guardado');pintarEditorProductos();pintarMenu();pintarCategorias()">💾 Guardar</button>
    <button class="btnSuave" onclick="moverProducto(-1)">⬆️</button>
@@ -788,15 +687,9 @@ function pintarEditorProductos(){
    <button class="btnRojo" onclick="eliminarProducto()">🗑️ Eliminar</button></div>`;
 }
 function campoProd(k,v){productos[editandoProd][k]=v}
-function nuevoProducto(){productos.push({id:crypto.randomUUID(),nombre:"Nuevo producto",desc:"",
- precio:0,tipo:"ninguno",categoria:"Café",activo:true});
- editandoProd=productos.length-1;pintarEditorProductos()}
-function eliminarProducto(){if(!confirm("¿Eliminar "+productos[editandoProd].nombre+"?"))return;
- productos.splice(editandoProd,1);editandoProd=Math.max(0,editandoProd-1);pintarEditorProductos()}
-function moverProducto(d){let j=editandoProd+d;if(j<0||j>=productos.length)return;
- [productos[editandoProd],productos[j]]=[productos[j],productos[editandoProd]];
- editandoProd=j;pintarEditorProductos()}
-
+function nuevoProducto(){productos.push({id:crypto.randomUUID(),nombre:"Nuevo producto",desc:"",precio:0,tipo:"ninguno",categoria:"Entre Panes",activo:true});editandoProd=productos.length-1;pintarEditorProductos()}
+function eliminarProducto(){if(!confirm("¿Eliminar "+productos[editandoProd].nombre+"?"))return;productos.splice(editandoProd,1);editandoProd=Math.max(0,editandoProd-1);pintarEditorProductos()}
+function moverProducto(d){let j=editandoProd+d;if(j<0||j>=productos.length)return;[productos[editandoProd],productos[j]]=[productos[j],productos[editandoProd]];editandoProd=j;pintarEditorProductos()}
 function comprimirFoto(file,cb){
  let img=new Image();
  img.onload=()=>{
@@ -810,24 +703,17 @@ function comprimirFoto(file,cb){
 }
 function subirFoto(input){
  if(!input.files[0])return;
- comprimirFoto(input.files[0],foto=>{
-  productos[editandoProd].foto=foto;
-  pintarEditorProductos();mostrarToast("📸 Foto lista, dale Guardar");
- });
+ comprimirFoto(input.files[0],foto=>{productos[editandoProd].foto=foto;pintarEditorProductos();mostrarToast("📸 Foto lista, dale Guardar")});
 }
 function subirLogo(input){
  if(!input.files[0])return;
- comprimirFoto(input.files[0],foto=>{
-  try{localStorage.setItem("perp_logo",foto)}catch(e){}
-  pintarLogo();mostrarToast("🌿 Logo actualizado");
- });
+ comprimirFoto(input.files[0],foto=>{try{localStorage.setItem("perp_logo",foto)}catch(e){}pintarLogo();mostrarToast("🌿 Logo actualizado")});
 }
 function pintarLogo(){
  let logo=localStorage.getItem("perp_logo");
  if(!logo)return;
  document.querySelectorAll(".planta").forEach(d=>d.innerHTML=`<img src="${logo}">`);
 }
-
 async function abrirEditorCajeros(){
  if(cajeroActual.rol!="admin")return mostrarToast("🔒 Solo el admin");
  modalCajeros.style.display="block";await pintarEditorCajeros();
@@ -838,8 +724,7 @@ async function pintarEditorCajeros(){
  else{let {data}=await sb.rpc("listar_cajeros");lista=data||[]}
  listaCajerosCache=lista;
  listaCajeros.innerHTML=lista.map(c=>`
-  <div class="listaItem ${editandoCajero&&editandoCajero.id==c.id?"sel":""} ${c.activo===false?"oculto":""}"
-   onclick='editarCajero(${JSON.stringify(c.id)})'>
+  <div class="listaItem ${editandoCajero&&editandoCajero.id==c.id?"sel":""} ${c.activo===false?"oculto":""}" onclick='editarCajero(${JSON.stringify(c.id)})'>
    <span><span class="avatar" style="width:36px;height:36px;font-size:17px;display:inline-flex;vertical-align:middle;background:${c.color}">${esc(c.nombre[0])}</span>
    <b>${esc(c.nombre)}</b> <small>${c.rol}</small></span>
    <span>${c.activo===false?"inactivo":""}</span></div>`).join("");
@@ -874,16 +759,13 @@ async function guardarCajero(){
   if(editandoCajero.id){let c=cajerosDemo.find(x=>x.id==editandoCajero.id);
    Object.assign(c,{nombre,rol:cjRol.value,color:cjColor.value,activo:cjActivo.checked});
    if(pin)c.pin=pin;
-  }else cajerosDemo.push({id:crypto.randomUUID(),nombre,pin,rol:cjRol.value,
-   color:cjColor.value,activo:cjActivo.checked});
+  }else cajerosDemo.push({id:crypto.randomUUID(),nombre,pin,rol:cjRol.value,color:cjColor.value,activo:cjActivo.checked});
   localStorage.setItem("perp_cajeros",JSON.stringify(cajerosDemo));
   mostrarToast("✅ Cajero guardado");pintarEditorCajeros();return;
  }
  modalCajeros.style.display="none";
  let adminPin=await pedirPinAdmin();
- let {error}=await sb.rpc("guardar_cajero",{admin_id:cajeroActual.id,admin_pin:adminPin,
-  c_id:editandoCajero.id,c_nombre:nombre,c_pin:pin||null,c_rol:cjRol.value,
-  c_color:cjColor.value,c_activo:cjActivo.checked});
+ let {error}=await sb.rpc("guardar_cajero",{admin_id:cajeroActual.id,admin_pin:adminPin,c_id:editandoCajero.id,c_nombre:nombre,c_pin:pin||null,c_rol:cjRol.value,c_color:cjColor.value,c_activo:cjActivo.checked});
  mostrar(null);
  if(error)mostrarToast("⚠️ "+error.message);else mostrarToast("✅ Cajero guardado");
  abrirMesas();abrirEditorCajeros();
